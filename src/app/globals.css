@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f6f7f5; --card: #ffffff; --ink: #1d2124; --muted: #5a6366;
+  --line: #dde1dd; --accent: #0a6b52; --accent-soft: #e2efe9;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111416; --card: #181c1e; --ink: #e8ebea; --muted: #9ba5a8;
+  --line: #2a3034; --accent: #5cc4a0; --accent-soft: #16302a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

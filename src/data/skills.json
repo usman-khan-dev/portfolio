@@ -1,0 +1,7 @@
+[
+  { "group": "Backend engineering", "items": ["Node.js", "NestJS", "Express.js", "REST APIs", "Authentication and authorization", "Backend integrations"] },
+  { "group": "Frontend engineering", "items": ["React", "Next.js", "TypeScript", "React Native", "Responsive interfaces"] },
+  { "group": "Databases", "items": ["PostgreSQL", "Prisma", "MongoDB", "Database modeling"] },
+  { "group": "AI integration", "items": ["LLM API integration", "Gemini", "Embeddings", "Vector search", "RAG-based features"] },
+  { "group": "Engineering practices", "items": ["Git and GitHub", "API design", "Testing", "Debugging", "Application architecture", "Basic AWS"] }
+]

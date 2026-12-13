@@ -1,0 +1,14 @@
+import { z } from "zod";
+import profileJson from "@/data/profile.json";
+import projectsJson from "@/data/projects.json";
+import experienceJson from "@/data/experience.json";
+import skillsJson from "@/data/skills.json";
+import openSourceJson from "@/data/opensource.json";
+import { profileSchema, projectSchema, experienceSchema, skillGroupSchema, openSourceSchema } from "./schema";
+
+// Content is validated once at build time, so bad JSON fails the build with a clear message.
+export const profile = profileSchema.parse(profileJson);
+export const projects = z.array(projectSchema).parse(projectsJson);
+export const experience = z.array(experienceSchema).parse(experienceJson);
+export const skills = z.array(skillGroupSchema).parse(skillsJson);
+export const openSource = openSourceSchema.parse(openSourceJson);

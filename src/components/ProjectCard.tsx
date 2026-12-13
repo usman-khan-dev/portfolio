@@ -1,0 +1,22 @@
+import { ExternalLink, Code } from "lucide-react";
+import type { Project } from "@/lib/schema";
+import Tag from "./Tag";
+
+export default function ProjectCard({ project, large = false }: { project: Project; large?: boolean }) {
+  const { name, category, summary, contribution, tech, links, placeholder, caseStudy, slug } = project;
+  return (
+    <article className={`flex flex-col rounded-lg border border-line bg-card p-6 md:p-8 ${large ? "md:col-span-2" : ""}`}>
+      <p className="text-sm text-muted">{category}</p>
+      <h3 className={`mt-1 font-semibold tracking-tight ${large ? "text-3xl" : "text-xl"}`}>{name}</h3>
+      <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed">{summary}</p>
+      <p className="mt-3 max-w-2xl text-muted"><span className="font-medium text-ink">My contribution: </span>{contribution}</p>
+      {tech.length > 0 && <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">{tech.map((t) => <Tag key={t}>{t}</Tag>)}</ul>}
+      {placeholder && <p className="mt-5 border-l-2 border-dashed border-muted pl-3 text-sm text-muted">Placeholder: details to be confirmed by the owner.</p>}
+      <div className="mt-auto flex flex-wrap gap-5 pt-6 text-sm font-medium text-accent">
+        {links.live && <a href={links.live} className="inline-flex items-center gap-1.5 hover:underline"><ExternalLink size={15} aria-hidden />Visit site</a>}
+        {links.repo && <a href={links.repo} className="inline-flex items-center gap-1.5 hover:underline"><Code size={15} aria-hidden />Source code</a>}
+        {caseStudy && <a href={`/projects/${slug}`} className="hover:underline">Read case study</a>}
+      </div>
+    </article>
+  );
+}
