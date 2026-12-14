@@ -1,13 +1,10 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/lib/content";
+import { siteHost } from "@/lib/seo";
 
 export const alt = `${profile.name} — ${profile.title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-const siteHost = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://usman-khan-dev.vercel.app")
-  .replace(/^https?:\/\//, "")
-  .replace(/\/$/, "");
 
 export default function OpenGraphImage() {
   return new ImageResponse(

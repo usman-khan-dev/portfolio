@@ -19,7 +19,11 @@ export default function ProjectCard({ project, large = false }: { project: Proje
       <div className="mt-auto flex flex-wrap gap-5 pt-6 text-sm font-medium text-accent">
         {links.live && <a href={links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline"><ExternalLink size={15} aria-hidden />Visit site</a>}
         {links.repo && <a href={links.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline"><Code size={15} aria-hidden />Source code</a>}
-        {caseStudy && <Link href={`/projects/${slug}`} className="hover:underline">Read case study</Link>}
+        {caseStudy && (
+          <Link href={`/projects/${slug}`} className="hover:underline">
+            Read {name} case study
+          </Link>
+        )}
       </div>
     </article>
   );

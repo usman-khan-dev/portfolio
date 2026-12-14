@@ -9,7 +9,12 @@
   "availability": "Open to remote roles, and to relocation with visa sponsorship (Europe, Gulf, North America).",
   "email": "usmanbscs18@gmail.com",
   "cvUrl": "/cv.pdf",
-  "social": { "github": "https://github.com/usman-khan-dev", "linkedin": "https://linkedin.com/in/usmanbscs17" },
+  "updatedAt": "2026-12-14",
+  "social": {
+    "github": "https://github.com/usman-khan-dev",
+    "linkedin": "https://linkedin.com/in/usmanbscs17",
+    "x": "https://x.com/progrmrusman"
+  },
   "seo": {
     "title": "Muhammad Usman Khan | Software Engineer",
     "description": "Software engineer focused on system design, backend architecture, production reliability, and LLM-powered products built with Next.js, NestJS, and PostgreSQL."

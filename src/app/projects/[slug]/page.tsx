@@ -1,10 +1,10 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Code, ExternalLink, Image as ImageIcon } from "lucide-react";
-import { caseStudies } from "@/lib/content";
+import { caseStudies, profile } from "@/lib/content";
+import { formatIsoDate, getRelatedCaseStudies, serializeJsonLd, siteUrl } from "@/lib/seo";
 import Tag from "@/components/Tag";
 
 export function generateStaticParams() {
@@ -20,6 +20,8 @@ export async function generateMetadata({
   const study = caseStudies.find((c) => c.slug === slug);
   if (!study) return {};
 
+  const pageUrl = `${siteUrl}/projects/${study.slug}`;
+
   return {
     title: study.seo.title,
     description: study.seo.description,
@@ -27,26 +29,24 @@ export async function generateMetadata({
     openGraph: {
       title: study.seo.title,
       description: study.seo.description,
+      url: pageUrl,
+      siteName: profile.name,
+      locale: "en_US",
       type: "article",
+      publishedTime: `${study.publishedAt}T00:00:00Z`,
+      modifiedTime: `${study.updatedAt}T00:00:00Z`,
+      authors: [profile.name],
+      tags: study.tech,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: study.seo.title,
+      description: study.seo.description,
     },
   };
 }
 
-function CaseStudyFallback() {
-  return (
-    <div className="mt-8 animate-pulse space-y-8" aria-busy="true" aria-label="Loading case study">
-      <div className="border-b border-line pb-10">
-        <div className="h-4 w-48 rounded bg-line" />
-        <div className="mt-4 h-10 w-72 rounded bg-line" />
-        <div className="mt-5 h-6 w-full max-w-2xl rounded bg-line" />
-        <div className="mt-2 h-6 w-4/5 max-w-xl rounded bg-line" />
-      </div>
-      <div className="aspect-[16/10] w-full rounded-lg border border-line bg-card" />
-    </div>
-  );
-}
-
-async function CaseStudyContent({
+export default async function CaseStudyPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -55,8 +55,99 @@ async function CaseStudyContent({
   const study = caseStudies.find((c) => c.slug === slug);
   if (!study) notFound();
 
+  const pageUrl = `${siteUrl}/projects/${study.slug}`;
+  const hasExternalApp = Boolean(study.links.live || study.links.repo);
+  const relatedStudies = getRelatedCaseStudies(study, caseStudies, 3);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: siteUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: `${siteUrl}/projects`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: study.name,
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "TechArticle",
+        "@id": `${pageUrl}#article`,
+        headline: study.name,
+        description: study.seo.description,
+        url: pageUrl,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": pageUrl,
+        },
+        datePublished: `${study.publishedAt}T00:00:00Z`,
+        dateModified: `${study.updatedAt}T00:00:00Z`,
+        inLanguage: "en",
+        author: { "@id": `${siteUrl}/#person` },
+        publisher: { "@id": `${siteUrl}/#person` },
+        keywords: study.tech,
+        image: `${pageUrl}/opengraph-image`,
+        proficiencyLevel: "Expert",
+        ...(hasExternalApp ? { about: { "@id": `${pageUrl}#software` } } : {}),
+      },
+      ...(hasExternalApp
+        ? [
+            {
+              "@type": "SoftwareApplication",
+              "@id": `${pageUrl}#software`,
+              name: study.name,
+              description: study.summary,
+              applicationCategory: study.category,
+              url: study.links.live ?? study.links.repo,
+              author: { "@id": `${siteUrl}/#person` },
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
-    <>
+    <article className="mx-auto max-w-4xl px-5 pb-24 pt-12 md:pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
+        <ol className="flex flex-wrap items-center gap-2">
+          <li>
+            <Link href="/" className="transition-colors hover:text-ink">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden>/</li>
+          <li>
+            <Link href="/projects" className="transition-colors hover:text-ink">
+              Projects
+            </Link>
+          </li>
+          <li aria-hidden>/</li>
+          <li aria-current="page" className="font-medium text-ink">
+            {study.name}
+          </li>
+        </ol>
+      </nav>
+
       <header className="mt-8 border-b border-line pb-10">
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <span className="text-muted">{study.category}</span>
@@ -78,6 +169,12 @@ async function CaseStudyContent({
           <div>
             <dt className="inline font-medium text-ink">Timeline: </dt>
             <dd className="inline">{study.period}</dd>
+          </div>
+          <div>
+            <dt className="inline font-medium text-ink">Updated: </dt>
+            <dd className="inline">
+              <time dateTime={study.updatedAt}>{formatIsoDate(study.updatedAt)}</time>
+            </dd>
           </div>
         </dl>
         {(study.links.live || study.links.repo) && (
@@ -113,7 +210,7 @@ async function CaseStudyContent({
           Product Preview
         </h2>
         <div className="mt-6 grid gap-8">
-          {study.screenshots.map((shot) => (
+          {study.screenshots.map((shot, idx) => (
             <figure key={shot.src ?? shot.label ?? shot.caption} className="rounded-lg border border-line bg-card p-4">
               {shot.src ? (
                 <Image
@@ -121,6 +218,8 @@ async function CaseStudyContent({
                   alt={shot.alt}
                   width={1200}
                   height={720}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : undefined}
                   unoptimized
                   className="h-auto w-full rounded-md border border-line"
                 />
@@ -204,42 +303,46 @@ async function CaseStudyContent({
         </ul>
       </section>
 
+      {relatedStudies.length > 0 && (
+        <section aria-labelledby="related-title" className="mt-16 border-t border-line pt-12">
+          <h2 id="related-title" className="text-2xl font-semibold tracking-tight">
+            Related Case Studies
+          </h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {relatedStudies.map((related) => (
+              <Link
+                key={related.slug}
+                href={`/projects/${related.slug}`}
+                className="group flex flex-col rounded-lg border border-line bg-card p-5 transition-colors hover:border-ink"
+              >
+                <p className="text-xs text-muted">{related.category}</p>
+                <h3 className="mt-2 font-semibold tracking-tight group-hover:text-accent">
+                  {related.name}
+                </h3>
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+                  {related.summary}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       <nav
         aria-label="Case study footer navigation"
         className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-sm"
       >
         <Link
-          href="/#projects"
+          href="/projects"
           className="inline-flex items-center gap-2 font-medium text-accent hover:underline"
         >
           <ArrowLeft size={15} aria-hidden />
-          All projects
+          All case studies
         </Link>
         <Link href="/#contact" className="font-medium text-accent hover:underline">
           Get in touch →
         </Link>
       </nav>
-    </>
-  );
-}
-
-export default function CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  return (
-    <article className="mx-auto max-w-4xl px-5 pb-24 pt-12 md:pt-20">
-      <Link
-        href="/#projects"
-        className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
-      >
-        <ArrowLeft size={15} aria-hidden />
-        Back to projects
-      </Link>
-      <Suspense fallback={<CaseStudyFallback />}>
-        <CaseStudyContent params={params} />
-      </Suspense>
     </article>
   );
 }

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 const url = z.string().url();
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const profileSchema = z.object({
   name: z.string().min(1),
@@ -13,7 +14,8 @@ export const profileSchema = z.object({
   availability: z.string().min(1),
   email: z.string().email(),
   cvUrl: z.string().nullable(),
-  social: z.object({ github: url, linkedin: url.nullable() }),
+  updatedAt: isoDate,
+  social: z.object({ github: url, linkedin: url.nullable(), x: url.optional() }),
   seo: z.object({ title: z.string(), description: z.string() }),
 });
 
@@ -71,6 +73,8 @@ export const caseStudySchema = z.object({
   })).min(1),
   tech: z.array(z.string()).min(1),
   links: z.object({ live: url.optional(), repo: url.optional() }),
+  publishedAt: isoDate,
+  updatedAt: isoDate,
   seo: z.object({ title: z.string(), description: z.string() }),
 });
 

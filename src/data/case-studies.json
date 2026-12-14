@@ -83,6 +83,8 @@
     "links": {
       "live": "https://ronaqstores.com"
     },
+    "publishedAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
     "seo": {
       "title": "Ronaq Store Case Study | Muhammad Usman Khan",
       "description": "Case study for Ronaq Store: multi-tenant B2B retail ERP, serialized IMEI POS, PostgreSQL RLS, and LLM-powered copy, semantic search, and RAG chatbot."
@@ -169,6 +171,8 @@
     "links": {
       "live": "https://dir-food-web.vercel.app"
     },
+    "publishedAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
     "seo": {
       "title": "Dir Food Case Study | Muhammad Usman Khan",
       "description": "Case study for Dir Food: hyperlocal multilingual restaurant discovery, 4-gate self-serve publishing, and server-validated WhatsApp ordering for Lower Dir."
@@ -248,6 +252,8 @@
       "React Hook Form & Zod"
     ],
     "links": {},
+    "publishedAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
     "seo": {
       "title": "DoneOTC Case Study | Muhammad Usman Khan",
       "description": "Case study for DoneOTC: fintech OTC trading and treasury platform with KYC/KYB flows, dynamic fee engine, HMAC webhooks, request tracing, and PostgreSQL RLS."
@@ -326,6 +332,8 @@
       "Puppeteer"
     ],
     "links": {},
+    "publishedAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
     "seo": {
       "title": "XPOS / ERP Platform Case Study | Muhammad Usman Khan",
       "description": "Case study for XPOS / ERP Platform: multi-tenant retail and restaurant ERP with modular catalogs, supply chain inventory, Socket.IO sync, and Puppeteer PDF invoicing."
@@ -405,6 +413,8 @@
       "ESC/POS"
     ],
     "links": {},
+    "publishedAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
     "seo": {
       "title": "Karaoke Venue POS Case Study | Muhammad Usman Khan",
       "description": "Case study for Karaoke Venue POS: Electron desktop POS and NestJS backend with IPC-isolated ESC/POS thermal printing, Socket.IO sync, and Redis/Bull timers."
@@ -483,6 +493,8 @@
       "Stripe Identity"
     ],
     "links": {},
+    "publishedAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
     "seo": {
       "title": "Earful Case Study | Muhammad Usman Khan",
       "description": "Case study for Earful: anonymous peer-support voice app with React Native, NestJS, Redis matching queues, Socket.IO signaling, WebRTC audio, and Stripe Identity."
@@ -550,6 +562,8 @@
       "big.js"
     ],
     "links": {},
+    "publishedAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
     "seo": {
       "title": "Ferrum Network Case Study | Muhammad Usman Khan",
       "description": "Case study for Ferrum Network: frontend Web3 integration across cross-chain DeFi apps and blockchain explorer using React, TypeScript, wagmi, viem, and web3.js."
