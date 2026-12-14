@@ -113,6 +113,7 @@ export default async function CaseStudyPage({
               name: study.name,
               description: study.summary,
               applicationCategory: study.category,
+              operatingSystem: study.operatingSystem,
               url: study.links.live ?? study.links.repo,
               author: { "@id": `${siteUrl}/#person` },
             },
