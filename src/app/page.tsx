@@ -14,7 +14,7 @@ const profilePageJsonLd = {
   "@id": `${siteUrl}/#profilepage`,
   url: siteUrl,
   name: profile.seo.title,
-  dateModified: profile.updatedAt,
+    dateModified: `${profile.updatedAt}T00:00:00Z`,
   inLanguage: "en",
   isPartOf: { "@id": `${siteUrl}/#website` },
   mainEntity: { "@id": `${siteUrl}/#person` },
