@@ -5,6 +5,10 @@ export const alt = `${profile.name} — ${profile.title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const siteHost = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://usman-khan-dev.vercel.app")
+  .replace(/^https?:\/\//, "")
+  .replace(/\/$/, "");
+
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -48,7 +52,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Next.js · NestJS · TypeScript · PostgreSQL · AI</span>
-          <span style={{ color: "#5cc4a0" }}>usman-khan-dev.vercel.app</span>
+          <span style={{ color: "#5cc4a0" }}>{siteHost}</span>
         </div>
       </div>
     ),
