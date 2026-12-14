@@ -72,6 +72,7 @@ export const caseStudySchema = z.object({
     caption: z.string(),
   })).min(1),
   tech: z.array(z.string()).min(1),
+  operatingSystem: z.string().min(1),
   links: z.object({ live: url.optional(), repo: url.optional() }),
   publishedAt: isoDate,
   updatedAt: isoDate,
