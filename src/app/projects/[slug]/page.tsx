@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,7 +32,21 @@ export async function generateMetadata({
   };
 }
 
-export default async function CaseStudyPage({
+function CaseStudyFallback() {
+  return (
+    <div className="mt-8 animate-pulse space-y-8" aria-busy="true" aria-label="Loading case study">
+      <div className="border-b border-line pb-10">
+        <div className="h-4 w-48 rounded bg-line" />
+        <div className="mt-4 h-10 w-72 rounded bg-line" />
+        <div className="mt-5 h-6 w-full max-w-2xl rounded bg-line" />
+        <div className="mt-2 h-6 w-4/5 max-w-xl rounded bg-line" />
+      </div>
+      <div className="aspect-[16/10] w-full rounded-lg border border-line bg-card" />
+    </div>
+  );
+}
+
+async function CaseStudyContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -41,15 +56,7 @@ export default async function CaseStudyPage({
   if (!study) notFound();
 
   return (
-    <article className="mx-auto max-w-4xl px-5 pb-24 pt-12 md:pt-20">
-      <Link
-        href="/#projects"
-        className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
-      >
-        <ArrowLeft size={15} aria-hidden />
-        Back to projects
-      </Link>
-
+    <>
       <header className="mt-8 border-b border-line pb-10">
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <span className="text-muted">{study.category}</span>
@@ -212,6 +219,27 @@ export default async function CaseStudyPage({
           Get in touch →
         </Link>
       </nav>
+    </>
+  );
+}
+
+export default function CaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <article className="mx-auto max-w-4xl px-5 pb-24 pt-12 md:pt-20">
+      <Link
+        href="/#projects"
+        className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+      >
+        <ArrowLeft size={15} aria-hidden />
+        Back to projects
+      </Link>
+      <Suspense fallback={<CaseStudyFallback />}>
+        <CaseStudyContent params={params} />
+      </Suspense>
     </article>
   );
 }
