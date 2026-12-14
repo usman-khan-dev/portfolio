@@ -80,6 +80,7 @@
       "Serwist PWA",
       "Tesseract.js"
     ],
+    "operatingSystem": "Web, Android, Windows, macOS",
     "links": {
       "live": "https://ronaqstores.com"
     },
@@ -168,6 +169,7 @@
       "next-intl",
       "Sharp"
     ],
+    "operatingSystem": "Web",
     "links": {
       "live": "https://dir-food-web.vercel.app"
     },
@@ -251,6 +253,7 @@
       "Redux Toolkit",
       "React Hook Form & Zod"
     ],
+    "operatingSystem": "Web",
     "links": {},
     "publishedAt": "2026-12-14",
     "updatedAt": "2026-12-14",
@@ -331,6 +334,7 @@
       "Redux Toolkit",
       "Puppeteer"
     ],
+    "operatingSystem": "Web, Android",
     "links": {},
     "publishedAt": "2026-12-14",
     "updatedAt": "2026-12-14",
@@ -412,6 +416,7 @@
       "Socket.IO",
       "ESC/POS"
     ],
+    "operatingSystem": "Windows, Web",
     "links": {},
     "publishedAt": "2026-12-14",
     "updatedAt": "2026-12-14",
@@ -492,6 +497,7 @@
       "MongoDB",
       "Stripe Identity"
     ],
+    "operatingSystem": "Android, iOS",
     "links": {},
     "publishedAt": "2026-12-14",
     "updatedAt": "2026-12-14",
@@ -561,6 +567,7 @@
       "TanStack Query",
       "big.js"
     ],
+    "operatingSystem": "Web",
     "links": {},
     "publishedAt": "2026-12-14",
     "updatedAt": "2026-12-14",

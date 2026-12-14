@@ -1,0 +1,21 @@
+name: IndexNow ping
+
+# Notifies Bing/Yandex via IndexNow after pushes to main.
+# Waits for the Vercel production deploy to finish before pinging.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for Vercel deploy
+        run: sleep 240
+      - name: Ping IndexNow
+        run: node scripts/indexnow.mjs
