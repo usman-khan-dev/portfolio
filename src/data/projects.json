@@ -36,7 +36,7 @@
     "summary": "Multi-tenant restaurant directory and cash-on-delivery WhatsApp ordering platform for Lower Dir with English, Urdu, and Pashto support and an offline-capable admin PWA.",
     "contribution": "Co-founder. Designed the dual-mode NestJS/PostgreSQL backend, live per-request DB tenant guards, restaurant and platform admin dashboards, 4-gate self-serve publishing readiness checks, localized area aliases, and server-validated WhatsApp order-intent handoffs tailored to cash-on-delivery.",
     "tech": ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Serwist PWA", "S3-compatible storage (Cloudflare R2)", "next-intl"],
-    "links": { "live": "https://dir-food-web.vercel.app", "repo": "https://github.com/usman-khan-dev/dir-food-backend" }
+    "links": { "live": "https://dir-food-web.vercel.app" }
   },
   {
     "slug": "xpos-erp",

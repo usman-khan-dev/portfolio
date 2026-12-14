@@ -20,7 +20,7 @@ export default function Home() {
           <div className="mt-10 flex flex-wrap gap-3">
             <a href="#projects" className={`${btn} bg-ink text-bg hover:bg-accent`}>View projects</a>
             <a href="#contact" className={`${btn} border border-ink hover:bg-ink hover:text-bg`}>Contact me</a>
-            {profile.cvUrl && <a href={profile.cvUrl} download className={`${btn} border border-line hover:border-ink`}><Download size={16} aria-hidden />Download CV</a>}
+            {profile.cvUrl && <a href={profile.cvUrl} download="Muhammad-Usman-Khan-CV.pdf" className={`${btn} border border-line hover:border-ink`}><Download size={16} aria-hidden />Download CV</a>}
           </div>
         </Fade>
       </section>
@@ -88,6 +88,7 @@ export default function Home() {
           <a href={`mailto:${profile.email}`} className={`${btn} bg-ink text-bg hover:bg-accent`}><Mail size={16} aria-hidden />{profile.email}</a>
           <a href={profile.social.github} className={`${btn} border border-line hover:border-ink`}><Code size={16} aria-hidden />GitHub</a>
           {profile.social.linkedin && <a href={profile.social.linkedin} className={`${btn} border border-line hover:border-ink`}><Link2 size={16} aria-hidden />LinkedIn</a>}
+          {profile.cvUrl && <a href={profile.cvUrl} download="Muhammad-Usman-Khan-CV.pdf" className={`${btn} border border-line hover:border-ink`}><Download size={16} aria-hidden />Download CV</a>}
         </div>
       </Section>
     </>
