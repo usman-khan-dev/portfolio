@@ -1,0 +1,559 @@
+[
+  {
+    "slug": "ronaq-store",
+    "name": "Ronaq Store",
+    "category": "Multi-tenant B2B Retail ERP, POS & Marketplace",
+    "status": "Live, 1 shop onboarded",
+    "period": "Sep 2026 – Present",
+    "role": "Co-Founder / Full-Stack & Backend Architect",
+    "summary": "Multi-tenant POS, serialized IMEI inventory, and online storefront SaaS for mobile phone and electronics retailers across Web, PWA, Desktop, and Android.",
+    "problem": [
+      "Mobile phone shops manage two incompatible inventory models at once: individual devices tracked by 15-digit IMEI serial number (new or used, battery health, and 7 Pakistan PTA compliance states) alongside bulk-quantity accessories.",
+      "Customer credit (Udhar), supplier payables, consignments, and daily cash drawers tracked on paper notebooks drift over time and cause disputes.",
+      "Shopkeepers rarely have time to type 15-digit IMEIs manually or write multilingual listings and WhatsApp posts, while buyers want to search in plain words rather than navigating nested filters."
+    ],
+    "solution": "Built a three-part TypeScript SaaS platform (merchant/platform admin, public multilingual storefront marketplace, and NestJS + PostgreSQL backend) with database-enforced Row-Level Security, immutable accounting ledgers, camera barcode + Tesseract.js OCR scanning, and an LLM-powered suite for AI product descriptions and WhatsApp copy, semantic product search (embeddings and pgvector), and a RAG-based storefront chatbot.",
+    "architecture": [
+      "Merchant Admin & POS: Next.js 16, React, TypeScript, NextAuth, TanStack Query/Table/Form, Zustand, and Tailwind CSS v4 delivered across Web, PWA (Serwist), Desktop (Tauri/Rust), and Android (Capacitor).",
+      "Public Storefront & Marketplace: Next.js 16 multi-shop SEO storefront in English, Urdu, Pashto, and Roman Urdu with canonical device model guides, dynamic sitemaps, and Open Graph images.",
+      "Backend & Database: NestJS 12, Prisma 7, and PostgreSQL with 4-role Row-Level Security, pgvector HNSW indexing, AWS S3 + Sharp image optimization, and request tracing via nestjs-cls."
+    ],
+    "highlights": [
+      {
+        "title": "Three Immutable Accounting Engines",
+        "description": "Serialized IMEI stock and bulk accessory counts append immutable inventory movements; cash payments, expenses, and reconciliations append to a cash ledger; and Customer Udhar / Supplier Payables are derived on read so balances cannot drift."
+      },
+      {
+        "title": "Database-Enforced 4-Role RLS & 2PL",
+        "description": "PostgreSQL Row-Level Security across four least-privilege database roles enforces tenant isolation and column-level redaction of cost prices and IMEIs on public endpoints, paired with BigInt paisa arithmetic, UUID v7 keys, idempotency tokens, and SELECT ... FOR UPDATE row locks."
+      },
+      {
+        "title": "LLM AI Suite (Copy, Semantic Search & RAG Chatbot)",
+        "description": "Includes AI product descriptions and single-unit WhatsApp copy in four languages with deterministic PTA-truthfulness guardrails, semantic product search in plain words using embeddings and pgvector with SQL price/city/PTA pre-filtering, and a RAG-based storefront chatbot grounded strictly in public catalog data and shop policies with WhatsApp handoff."
+      },
+      {
+        "title": "Camera Barcode & Self-Hosted OCR IMEI Capture",
+        "description": "Combines html5-qrcode barcode scanning and self-hosted Tesseract.js WebAssembly OCR so shopkeepers can capture 15-digit IMEI stickers directly from phone boxes at the counter."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "decision": "Derive Customer Udhar & Supplier Payables on read instead of storing mutable balance columns",
+        "rationale": "Stored balance columns drift under concurrent edits, partial refunds, or invoice reversals. Keeping stock and cash ledgers append-only and deriving credit balances from source transactions inside row locks makes drift mathematically impossible."
+      },
+      {
+        "decision": "Enforce 4-role PostgreSQL Row-Level Security alongside NestJS service filters",
+        "rationale": "Application-level tenant filtering fails open if a single query omits a filter. Least-privilege PostgreSQL roles enforce tenant isolation and column-level redaction of cost prices and IMEIs at the database boundary."
+      },
+      {
+        "decision": "Combine deterministic SQL pre-filtering with pgvector instead of pure vector search",
+        "rationale": "Embeddings capture plain-word intent (e.g., gaming phone) but fail on exact math and enum constraints (e.g., under 40k, PTA status, city). Extracting hard SQL filters in exact BigInt paisa before pagination keeps results accurate and controls embedding cost."
+      },
+      {
+        "decision": "Keep accounting 100% deterministic while wrapping LLM features in backend guardrails",
+        "rationale": "LLMs are never used for currency math or ledger updates. Catalog copy, semantic search, and the RAG storefront chatbot use sanitized public inputs, PTA-truthfulness validation, rate limits, and graceful fallbacks."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/case-studies/ronaq-pos-inventory.svg",
+        "alt": "Ronaq Store admin POS and serialized IMEI inventory dashboard mockup with sample demo data",
+        "caption": "Sample admin UI (demo data): serialized IMEI phone stock, PTA status tags, derived Customer Udhar credit, and cash ledger."
+      },
+      {
+        "src": "/case-studies/ronaq-ai-suite.svg",
+        "alt": "Ronaq Store LLM features mockup showing AI copy generation, semantic product search, and RAG storefront chatbot with demo data",
+        "caption": "Sample AI suite UI (demo data): guardrailed multilingual WhatsApp copy, plain-word semantic search with pgvector, and RAG storefront chatbot."
+      }
+    ],
+    "tech": [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL (RLS)",
+      "Prisma",
+      "LLM APIs",
+      "Embeddings & RAG",
+      "pgvector",
+      "Tauri",
+      "Capacitor",
+      "Serwist PWA",
+      "Tesseract.js"
+    ],
+    "links": {
+      "live": "https://ronaqstores.com"
+    },
+    "seo": {
+      "title": "Ronaq Store Case Study | Muhammad Usman Khan",
+      "description": "Case study for Ronaq Store: multi-tenant B2B retail ERP, serialized IMEI POS, PostgreSQL RLS, and LLM-powered copy, semantic search, and RAG chatbot."
+    }
+  },
+  {
+    "slug": "dir-food",
+    "name": "Dir Food",
+    "category": "Hyperlocal Restaurant Discovery & WhatsApp Ordering",
+    "status": "Live",
+    "period": "Oct 2026 – Present",
+    "role": "Co-Founder / Full-Stack Engineer",
+    "summary": "Multi-tenant restaurant directory and cash-on-delivery WhatsApp ordering platform for Lower Dir with English, Urdu, and Pashto support and an offline-capable admin PWA.",
+    "problem": [
+      "In Tier-2 and Tier-3 cities such as Timergara / Lower Dir, major delivery apps have limited coverage while customers and restaurants coordinate orders through unstructured phone calls and WhatsApp messages.",
+      "Customers lack searchable menus, open/closed status in local time, and clear delivery fees across neighborhoods known by different English, Urdu, and Pashto spellings.",
+      "Without automated readiness checks, restaurants risk going live with incomplete menus, missing opening hours, or unconfigured delivery zones."
+    ],
+    "solution": "Built a three-app hyperlocal discovery and WhatsApp order-intent platform: a multilingual Next.js storefront (English, Urdu, and Pashto), an offline-capable Serwist admin PWA for restaurant owners and platform admins, and a dual-mode NestJS + PostgreSQL backend with 4-gate publishing readiness and server-validated cash-on-delivery order intents.",
+    "architecture": [
+      "Public Discovery Storefront: Next.js, React, Tailwind CSS v4, TanStack Query, and next-intl supporting English, Urdu, and Pashto menus, deals, and structured WhatsApp checkout.",
+      "Admin PWA: Next.js, NextAuth, Zustand, TanStack Query/Table/Form, and Serwist service worker caching for restaurant menu, hours, delivery area, and platform administration.",
+      "Backend & Media: NestJS 12 with dual-mode bootstrap (Vercel serverless handler and standalone Node server), Prisma 7 + PostgreSQL across 6 modular domain schemas (tenant, menu, cuisine, delivery, orders, audit) with BigInt paisa pricing, and S3-compatible storage (Cloudflare R2) with Sharp image compression."
+    ],
+    "highlights": [
+      {
+        "title": "Server-Validated WhatsApp Order-Intent Handoff",
+        "description": "Computes exact item, variant, deal, and delivery totals on the server in BigInt paisa, creates a referenced order-intent snapshot, applies rate limits, and opens a pre-formatted WhatsApp message tailored for cash-on-delivery."
+      },
+      {
+        "title": "4-Gate Self-Serve Publishing Readiness",
+        "description": "Enforces four backend checks before a restaurant can publish: a valid WhatsApp number, opening hours evaluated in Asia/Karachi timezone, at least one active menu item, and at least one active delivery area."
+      },
+      {
+        "title": "Localized Area Aliases, Combos & QR Codes",
+        "description": "Maps English, Urdu, and Pashto neighborhood aliases to canonical delivery areas and fees, alongside menu item variants, cross-category combo deals, and admin-generated storefront QR codes."
+      },
+      {
+        "title": "Live Tenant Guard, Testing & Dual-Mode Bootstrap",
+        "description": "Derives tenant ownership strictly from verified JWT identity, checks restaurant status in PostgreSQL on every request (supporting read-only suspension), runs identically on Vercel serverless and standalone Node, and is backed by 73 backend Vitest test files, frontend unit tests, and automated oxlint/knip/jscpd checks."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "decision": "Use server-validated WhatsApp order-intents instead of forcing online card checkout",
+        "rationale": "Customers in Lower Dir pay cash on delivery and already confirm orders over WhatsApp. Computing exact BigInt paisa totals on the server before opening a pre-filled WhatsApp message fits local habits without losing structured order records."
+      },
+      {
+        "decision": "Verify restaurant status in PostgreSQL on every request instead of trusting JWT claims alone",
+        "rationale": "Stateless JWTs cannot reflect a mid-session suspension until expiry. A live per-request DB check enforces read-only mode on suspended accounts and blocks deactivated tenants immediately."
+      },
+      {
+        "decision": "Enforce a 4-gate self-serve readiness check before publishing",
+        "rationale": "Validating WhatsApp number, Asia/Karachi opening hours, active menu items, and active delivery areas on the backend prevents broken listings while letting restaurants onboard without manual admin bottlenecks."
+      },
+      {
+        "decision": "Run a dual-mode NestJS bootstrap with Cloudflare R2 and Sharp image compression",
+        "rationale": "Sharing one NestJS codebase across Vercel serverless and standalone Node lowers hosting cost, while Sharp compression into S3-compatible R2 storage keeps menus fast on budget mobile data connections."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/case-studies/dir-food-discovery.svg",
+        "alt": "Dir Food multilingual restaurant discovery and cash-on-delivery cart interface mockup with sample demo data",
+        "caption": "Sample storefront UI (demo data): English/Urdu/Pashto switcher, localized Lower Dir area lookup, deals, and COD cart."
+      },
+      {
+        "src": "/case-studies/dir-food-whatsapp-admin.svg",
+        "alt": "Dir Food WhatsApp order intent handoff and 4-gate restaurant admin checklist mockup with sample demo data",
+        "caption": "Sample handoff & admin UI (demo data): server-validated WhatsApp order message preview and 4-gate publishing readiness checks."
+      }
+    ],
+    "tech": [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Serwist PWA",
+      "S3-compatible storage (Cloudflare R2)",
+      "next-intl",
+      "Sharp"
+    ],
+    "links": {
+      "live": "https://dir-food-web.vercel.app",
+      "repo": "https://github.com/usman-khan-dev/dir-food-backend"
+    },
+    "seo": {
+      "title": "Dir Food Case Study | Muhammad Usman Khan",
+      "description": "Case study for Dir Food: hyperlocal multilingual restaurant discovery, 4-gate self-serve publishing, and server-validated WhatsApp ordering for Lower Dir."
+    }
+  },
+  {
+    "slug": "doneotc",
+    "name": "DoneOTC",
+    "category": "Fintech OTC Trading & Treasury Platform",
+    "status": "Pre-launch",
+    "period": "Nov 2025 – May 2026",
+    "role": "Full-Stack Software Engineer (XISLABS)",
+    "summary": "Over-the-counter fiat and digital asset platform with a customer portal, compliance back office, and core API for KYC/KYB onboarding, live quotes, currency exchanges, and settlements.",
+    "problem": [
+      "Moving high-value funds between traditional bank rails and digital assets requires strict Individual KYC and Corporate KYB verification (beneficial owners, business declarations, and identity documents) before settlement.",
+      "Treasury operations span deposits, expiring live quotes, currency exchanges, internal transfers, external counterparty withdrawals (including intermediary banks), and dynamic fee schedules.",
+      "Compliance teams require an isolated back office to inspect uploaded PDF documents securely, run manual reviews, configure fees, and audit every state transition."
+    ],
+    "solution": "Built backend, API, and frontend features across a three-part system—a Customer Portal, an isolated Compliance Back Office, and a modular NestJS + PostgreSQL/Prisma API—integrating third-party KYC/KYB verification, settlement rail APIs, a database-driven fee engine with immutable snapshots, raw-body HMAC webhook verification, presigned AWS S3 document storage, request tracing, and PostgreSQL row-level security.",
+    "architecture": [
+      "Customer Portal: Next.js, React, TypeScript, NextAuth, Redux Toolkit, React Hook Form + Zod, and Tailwind CSS for multi-step KYC/KYB onboarding, live quote countdowns, exchanges, and counterparty management.",
+      "Compliance Back Office: Separate Next.js application with server-paginated tables, inline PDF review for uploaded compliance documents, fee schedule administration, CSV exports, and audit logs.",
+      "Core Backend API: NestJS + PostgreSQL + Prisma with ACID transactions, RBAC, PostgreSQL row-level security, request tracing via nestjs-cls, raw-body HMAC webhook verification, and private AWS S3 presigned URLs."
+    ],
+    "highlights": [
+      {
+        "title": "Data-Driven Fee Engine with Immutable Snapshots",
+        "description": "Modeled fee types, schedules, and rules in PostgreSQL rather than hardcoding percentages, capturing an immutable fee snapshot on every executed transaction so future rule updates never alter historical accounting."
+      },
+      {
+        "title": "Raw-Body HMAC Webhook Verification",
+        "description": "Preserved exact raw request bytes before JSON parsing to cryptographically verify incoming third-party KYC and settlement rail webhooks and persist payloads for auditability and idempotent handling."
+      },
+      {
+        "title": "Request Tracing & Auditability",
+        "description": "Attached request-scoped trace IDs via nestjs-cls across structured logs and HTTP response headers alongside full compliance audit logs so failed transfers or webhooks can be traced end-to-end."
+      },
+      {
+        "title": "Private KYC Document Vault",
+        "description": "Stored identity and corporate documents in private AWS S3 buckets with short-lived presigned URLs generated only after permission checks and rendered inline for compliance reviewers."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "decision": "Use PostgreSQL + Prisma instead of a document database",
+        "rationale": "OTC compliance and money-movement workflows require ACID transactions, strict foreign-key integrity, and versioned schema migrations so ledger and KYC state never drift out of sync."
+      },
+      {
+        "decision": "Separate the Customer Portal and Compliance Back Office into two Next.js apps",
+        "rationale": "Keeps sensitive compliance UI code out of customer browsers, allows independent release cycles, and enables stricter domain and network access controls for internal operations."
+      },
+      {
+        "decision": "Snapshot charged fees at execution time instead of referencing live fee rules",
+        "rationale": "Allows operations to update fee schedules freely without retroactively changing historical transaction records or financial exports."
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Screenshot placeholder — Customer Portal",
+        "alt": "Customer portal showing KYC/KYB onboarding progress, live expiring exchange quote, and counterparty transfer flow",
+        "caption": "Placeholder: Customer portal preview (screenshots to be added)."
+      },
+      {
+        "label": "Screenshot placeholder — Compliance Back Office",
+        "alt": "Compliance back office showing application reviews, inline PDF document inspection, fee schedules, and audit logs",
+        "caption": "Placeholder: Compliance back office preview (screenshots to be added)."
+      }
+    ],
+    "tech": [
+      "NestJS",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "AWS S3",
+      "Redux Toolkit",
+      "React Hook Form & Zod"
+    ],
+    "links": {},
+    "seo": {
+      "title": "DoneOTC Case Study | Muhammad Usman Khan",
+      "description": "Case study for DoneOTC: fintech OTC trading and treasury platform with KYC/KYB flows, dynamic fee engine, HMAC webhooks, request tracing, and PostgreSQL RLS."
+    }
+  },
+  {
+    "slug": "xpos-erp",
+    "name": "XPOS / ERP Platform",
+    "category": "Multi-tenant Retail & Restaurant ERP",
+    "status": "Client project (2024–2025)",
+    "period": "2024 – 2025",
+    "role": "Full-Stack Software Engineer (XISLABS)",
+    "summary": "All-in-one multi-tenant POS, tablet/kiosk ordering system, and back-office ERP managing multi-company stores, deep product variants and modifiers, supply chain, and invoicing.",
+    "problem": [
+      "Multi-branch retail and hospitality businesses often run disconnected tools for front-of-house ordering and back-office inventory, purchase orders, and inter-branch stock transfers.",
+      "Operators need strict role separation across Super Admins, Company Admins, Store Managers, Staff, Suppliers, and Customers.",
+      "Operations teams need reliable product customization (variants and reusable modifiers), inventory valuations, Excel exports, and downloadable PDF invoices."
+    ],
+    "solution": "Developed backoffice screens and APIs across the NestJS/MongoDB backend and Next.js backoffice portal, covering role-based dashboards, modular product and modifier catalogs, purchase and transfer orders, stock counts and valuations, real-time Socket.IO synchronization, and Puppeteer PDF invoicing.",
+    "architecture": [
+      "Back-Office ERP Portal: Next.js, React, TypeScript, NextAuth, Redux Toolkit, TanStack Table, XLSX export, and Next.js API routes powered by Puppeteer and lightweight Chromium for PDF invoice rendering.",
+      "Central ERP Backend: Modular NestJS + MongoDB/Mongoose API with multi-actor auth guards, strict payload validation, Socket.IO real-time updates, scheduled cron tasks, and S3-compatible media storage.",
+      "Ordering / Kiosk App: Lightweight Next.js + Zustand frontend integrated with the shared ERP backend for store, zone/table, and modifier-based ordering."
+    ],
+    "highlights": [
+      {
+        "title": "Three-Layer Modular Product Catalog",
+        "description": "Separated base products, mutually exclusive variants (SKU/size pricing), and reusable option groups (toppings/add-ons) so modifier updates propagate cleanly without editing individual products."
+      },
+      {
+        "title": "End-to-End Supply Chain & Inventory APIs",
+        "description": "Built backoffice screens and backend workflows for supplier management, purchase orders, inter-store transfer orders, physical stock counts, adjustments, and inventory valuation/history."
+      },
+      {
+        "title": "Multi-Actor Auth & Strict API Validation",
+        "description": "Separated Super Admin, Staff, Customer, and Supplier authentication flows with dedicated NestJS guards and strict ValidationPipe whitelisting to prevent unexpected payload fields."
+      },
+      {
+        "title": "Real-Time Order Sync & PDF Invoicing",
+        "description": "Connected Socket.IO events for live order updates and used headless Puppeteer with styled HTML templates to generate downloadable desktop and mobile PDF invoices."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "decision": "Model modifiers as reusable Option Groups separate from Product Variants",
+        "rationale": "Prevents combinatorial SKU explosion and lets store managers update a shared modifier price once across dozens of menu or retail items."
+      },
+      {
+        "decision": "Use Redux Toolkit in the Back-Office ERP and Zustand in the Ordering App",
+        "rationale": "Matched state architecture to app complexity—structured slices for multi-entity ERP screens versus lightweight cart and table state for high-speed ordering."
+      },
+      {
+        "decision": "Render PDF invoices from HTML/CSS via Puppeteer instead of low-level PDF drawing",
+        "rationale": "Made complex multi-tax, multi-line invoice layouts fast to iterate on and consistent across desktop and mobile formats."
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Screenshot placeholder — Back-Office ERP Dashboard",
+        "alt": "XPOS back-office dashboard showing multi-store inventory, purchase orders, and role-based navigation",
+        "caption": "Placeholder: Back-office ERP inventory and dashboard preview (screenshots to be added)."
+      },
+      {
+        "label": "Screenshot placeholder — Catalog & PDF Invoicing",
+        "alt": "Modular product variant and modifier management alongside generated PDF invoice output",
+        "caption": "Placeholder: Product catalog and PDF invoicing preview (screenshots to be added)."
+      }
+    ],
+    "tech": [
+      "NestJS",
+      "Next.js",
+      "TypeScript",
+      "MongoDB",
+      "Socket.IO",
+      "Redux Toolkit",
+      "Puppeteer"
+    ],
+    "links": {},
+    "seo": {
+      "title": "XPOS / ERP Platform Case Study | Muhammad Usman Khan",
+      "description": "Case study for XPOS / ERP Platform: multi-tenant retail and restaurant ERP with modular catalogs, supply chain inventory, Socket.IO sync, and Puppeteer PDF invoicing."
+    }
+  },
+  {
+    "slug": "karaoke-pos",
+    "name": "Karaoke Venue POS",
+    "category": "Desktop POS, Room Kiosk & Venue Platform",
+    "status": "Live (desktop app)",
+    "period": "2024 – 2025",
+    "role": "Software Engineer (XISLABS)",
+    "summary": "Entertainment venue ecosystem connecting in-room Electron karaoke kiosks, front-desk desktop POS terminals, and a central backend with real-time room sync and hardware printing.",
+    "problem": [
+      "Standard web browsers restrict direct access to local ESC/POS thermal receipt and kitchen printers over USB, Serial, and LAN, creating friction at busy venue counters.",
+      "Active karaoke room session timers cannot rely on in-memory Node.js timers that vanish during server restarts or deployments.",
+      "Front-desk POS terminals and in-room kiosks must stay synchronized in real time as rooms check in, extend sessions, and place food and beverage orders."
+    ],
+    "solution": "Worked on the Electron POS app and its NestJS backend, implementing IPC-isolated USB/Serial/LAN ESC/POS thermal printing, room booking, food and beverage ordering, origin-restricted Socket.IO room synchronization, and restart-safe Redis/Bull session timers.",
+    "architecture": [
+      "Front-Desk Desktop POS: Electron, React, TypeScript, and Redux Toolkit with native ESC/POS printer drivers isolated in the Electron Main process and exposed via explicit Preload IPC channels.",
+      "Central Venue Backend: NestJS, MongoDB/Mongoose, Socket.IO real-time event broadcasting, and Redis + Bull delayed job queues for persistent room session scheduling.",
+      "Desktop Distribution: Packaged for venue terminals with automated OTA desktop updates."
+    ],
+    "highlights": [
+      {
+        "title": "IPC-Isolated ESC/POS Hardware Printing",
+        "description": "Kept native USB, Serial, and LAN thermal printer drivers inside the Electron Main process and bridged print commands safely through Preload IPC—delivering instant, dialog-free receipts and kitchen tickets."
+      },
+      {
+        "title": "Restart-Safe Redis & Bull Session Timers",
+        "description": "Persisted room expiration and scheduled venue jobs in Redis via Bull queues so active room timers survive backend restarts and deployments without losing track of billing."
+      },
+      {
+        "title": "Source-of-Truth Real-Time Sync",
+        "description": "Persisted room bookings and food/beverage orders to MongoDB first before broadcasting Socket.IO updates so front-desk POS terminals stay consistent with venue state."
+      },
+      {
+        "title": "Room Booking & F&B POS Workflows",
+        "description": "Built counter POS flows for assigning rooms, managing active sessions, ordering food and drinks, and printing itemized customer receipts and kitchen tickets."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "decision": "Build the counter POS in Electron instead of a browser web app",
+        "rationale": "Thermal ESC/POS printing over USB, Serial, and LAN requires native OS hardware access that browsers block, while Electron still lets the team ship a React + TypeScript UI."
+      },
+      {
+        "decision": "Use Redis + Bull delayed jobs instead of JavaScript setTimeout",
+        "rationale": "In-memory timers disappear on process crashes or deploys; backing timers with Redis ensures room sessions finish reliably mid-evening."
+      },
+      {
+        "decision": "Bridge hardware commands through Electron Preload IPC instead of exposing Node to the renderer",
+        "rationale": "Preserves renderer sandboxing and security boundaries while giving React clean, typed print triggers."
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Screenshot placeholder — Electron POS Terminal",
+        "alt": "Front-desk Electron POS terminal showing active karaoke rooms, session countdowns, and food and beverage billing",
+        "caption": "Placeholder: Front-desk Electron POS terminal preview (screenshots to be added)."
+      },
+      {
+        "label": "Screenshot placeholder — ESC/POS Printing & Room Sync",
+        "alt": "POS order screen and thermal printer configuration for USB, Serial, and LAN receipt and kitchen tickets",
+        "caption": "Placeholder: Thermal printing and live room sync preview (screenshots to be added)."
+      }
+    ],
+    "tech": [
+      "Electron",
+      "React",
+      "NestJS",
+      "TypeScript",
+      "MongoDB",
+      "Redis & Bull",
+      "Socket.IO",
+      "ESC/POS"
+    ],
+    "links": {},
+    "seo": {
+      "title": "Karaoke Venue POS Case Study | Muhammad Usman Khan",
+      "description": "Case study for Karaoke Venue POS: Electron desktop POS and NestJS backend with IPC-isolated ESC/POS thermal printing, Socket.IO sync, and Redis/Bull timers."
+    }
+  },
+  {
+    "slug": "earful",
+    "name": "Earful",
+    "category": "Anonymous Peer-Support Voice App",
+    "status": "Not launched",
+    "period": "2025",
+    "role": "Software Engineer (XISLABS)",
+    "summary": "Private 1-on-1 voice call mobile app pairing talkers and listeners anonymously while enforcing verified onboarding, real-time queue matching, and post-call safety reporting.",
+    "problem": [
+      "Users seeking a private, judgment-free human conversation need full anonymity during calls (no names or photos exposed) without sacrificing personal safety and accountability.",
+      "Pairing talkers and listeners in real time requires millisecond waiting-queue matching, push notifications when idle listeners are needed, and low-latency voice streaming across mobile networks."
+    ],
+    "solution": "Built mobile and backend features across the React Native/Expo app and NestJS backend, decoupling fast Redis speaker/listener matching queues from persistent MongoDB call records, alongside Socket.IO signaling, peer-to-peer WebRTC voice calling, Firebase push notifications, and Stripe Identity verification and subscriptions.",
+    "architecture": [
+      "Mobile App: React Native, Expo, Expo Router, TypeScript, Redux Toolkit, NativeWind, react-native-webrtc, and Socket.IO Client with gated multi-step onboarding.",
+      "Backend Services: Modular NestJS API with JWT + Google OAuth, Redis waiting queues, MongoDB persistence for users/rooms/ratings/reports, Socket.IO signaling, Firebase Cloud Messaging, and Stripe Identity/billing webhooks."
+    ],
+    "highlights": [
+      {
+        "title": "Decoupled Redis Queues & MongoDB Persistence",
+        "description": "Used in-memory Redis list operations for transient speaker and listener waiting queues while persisting user profiles, call rooms, 1–5 star ratings, and safety reports in MongoDB."
+      },
+      {
+        "title": "Socket.IO Signaling vs. Peer-to-Peer WebRTC Audio",
+        "description": "Used Socket.IO as a lightweight control plane for match alerts and room lifecycle events while streaming live voice directly peer-to-peer over WebRTC (with STUN/TURN traversal)."
+      },
+      {
+        "title": "Gated Onboarding & Post-Call Safety",
+        "description": "Enforced email OTP, preferences, Stripe Identity verification, subscriptions, and orientation before queue access, paired with post-call safety reporting that immediately removes reported accounts from active rooms and queues."
+      },
+      {
+        "title": "Firebase Push Alerts for Queue Liquidity",
+        "description": "Sent Firebase Cloud Messaging notifications to available listeners whenever a talker entered the queue with no active match waiting."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "decision": "Use both Redis and MongoDB instead of a single database",
+        "rationale": "Matching queues experience rapid joins, cancellations, and pops suited to in-memory Redis lists, while user accounts, call history, ratings, and moderation records need durable MongoDB storage."
+      },
+      {
+        "decision": "Stream voice peer-to-peer via WebRTC rather than relaying audio through the API server",
+        "rationale": "Minimizes voice latency for mobile callers and keeps backend bandwidth and hosting costs low."
+      },
+      {
+        "decision": "Delegate government ID checks to Stripe Identity instead of storing ID documents internally",
+        "rationale": "Enforces real-person accountability behind anonymous calls without taking on the security liability of storing raw identity photos."
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Screenshot placeholder — Role Selection & Live Voice Call",
+        "alt": "Earful mobile screens showing talker/listener role selection, queue matching state, and anonymous WebRTC voice call",
+        "caption": "Placeholder: Mobile matching and live voice call preview (screenshots to be added)."
+      },
+      {
+        "label": "Screenshot placeholder — Verified Onboarding & Safety Rating",
+        "alt": "Earful onboarding flow with Stripe Identity verification, subscription gate, and post-call rating and report screen",
+        "caption": "Placeholder: Onboarding and post-call safety preview (screenshots to be added)."
+      }
+    ],
+    "tech": [
+      "React Native",
+      "Expo",
+      "NestJS",
+      "TypeScript",
+      "WebRTC",
+      "Socket.IO",
+      "Redis",
+      "MongoDB",
+      "Stripe Identity"
+    ],
+    "links": {},
+    "seo": {
+      "title": "Earful Case Study | Muhammad Usman Khan",
+      "description": "Case study for Earful: anonymous peer-support voice app with React Native, NestJS, Redis matching queues, Socket.IO signaling, WebRTC audio, and Stripe Identity."
+    }
+  },
+  {
+    "slug": "ferrum-network",
+    "name": "Ferrum Network",
+    "category": "Web3 & Cross-Chain DeFi Suite",
+    "status": "Client project",
+    "period": "2024",
+    "role": "Frontend Engineer (XISLABS)",
+    "summary": "Cross-chain DeFi ecosystem featuring the Quantum Portal blockchain explorer, multi-chain wallet SDK, token staking, and MultiSwap.",
+    "problem": [
+      "Legacy React DeFi frontends built on web3.js and manual state management suffered from verbose boilerplate, weak smart-contract ABI typing, and redundant RPC polling.",
+      "JavaScript floating-point numbers lose precision on 18-decimal ERC-20 token amounts (Wei), creating rounding bugs in staking and swap interfaces."
+    ],
+    "solution": "Focused on frontend Web3 integration across DeFi applications and the Quantum Portal blockchain explorer—connecting smart contract APIs, migrating legacy web3.js staking flows to typed wagmi and viem hooks with TanStack Query, and standardizing precision-safe token arithmetic.",
+    "architecture": [
+      "Modernized Web3 Frontend: React, TypeScript, wagmi, viem, and TanStack Query providing automatic RPC caching, request deduplication, and strict ABI type inference.",
+      "DeFi & Explorer Views: Integrated wallet connection states, smart contract interactions, block/transaction lifecycle views, validator leaderboards, and staking/swap UI flows."
+    ],
+    "highlights": [
+      {
+        "title": "Legacy web3.js to wagmi + viem Migration",
+        "description": "Helped modernize DeFi staking frontend flows from web3.js and Recoil to typed wagmi + viem hooks backed by TanStack Query, cutting boilerplate and redundant RPC polling."
+      },
+      {
+        "title": "Precision-Safe 18-Decimal Token Math",
+        "description": "Used arbitrary-precision big.js and viem BigInt formatting utilities across swap and staking forms so high-precision Wei values never suffer floating-point rounding errors."
+      },
+      {
+        "title": "Explorer & DeFi Smart Contract Integration",
+        "description": "Connected frontend views to smart contract and explorer APIs across blocks, cross-chain transaction lifecycles, validator leaderboards, and token staking."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "decision": "Migrate staking frontend flows from web3.js + Recoil to wagmi + viem + TanStack Query",
+        "rationale": "Eliminated manual RPC polling and weak contract typing while reducing bundle size and stabilizing wallet connection state."
+      },
+      {
+        "decision": "Use big.js and BigInt utilities instead of native JavaScript numbers for token math",
+        "rationale": "18-decimal ERC-20 amounts exceed Number.MAX_SAFE_INTEGER; arbitrary-precision arithmetic prevents silent UI and transaction payload errors."
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Screenshot placeholder — Quantum Portal Explorer",
+        "alt": "Cross-chain blockchain explorer showing blocks, transaction lifecycles, and validator leaderboard",
+        "caption": "Placeholder: Blockchain explorer frontend preview (screenshots to be added)."
+      },
+      {
+        "label": "Screenshot placeholder — DeFi Staking & MultiSwap",
+        "alt": "Typed wagmi/viem DeFi staking and cross-chain swap interface with precision-safe token inputs",
+        "caption": "Placeholder: DeFi staking and swap frontend preview (screenshots to be added)."
+      }
+    ],
+    "tech": [
+      "React",
+      "TypeScript",
+      "wagmi & viem",
+      "web3.js",
+      "TanStack Query",
+      "big.js"
+    ],
+    "links": {},
+    "seo": {
+      "title": "Ferrum Network Case Study | Muhammad Usman Khan",
+      "description": "Case study for Ferrum Network: frontend Web3 integration across cross-chain DeFi apps and blockchain explorer using React, TypeScript, wagmi, viem, and web3.js."
+    }
+  }
+]

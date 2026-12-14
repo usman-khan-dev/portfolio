@@ -1,7 +1,8 @@
 [
-  { "group": "Backend engineering", "items": ["Node.js", "NestJS", "Express.js", "REST APIs", "Authentication and authorization", "Backend integrations"] },
-  { "group": "Frontend engineering", "items": ["React", "Next.js", "TypeScript", "React Native", "Responsive interfaces"] },
-  { "group": "Databases", "items": ["PostgreSQL", "Prisma", "MongoDB", "Database modeling"] },
-  { "group": "AI integration", "items": ["LLM API integration", "Gemini", "Embeddings", "Vector search", "RAG-based features"] },
-  { "group": "Engineering practices", "items": ["Git and GitHub", "API design", "Testing", "Debugging", "Application architecture", "Basic AWS"] }
+  { "group": "System design & architecture", "items": ["Application architecture", "Database modeling", "API design", "Multi-tenancy (RLS)", "Architectural trade-offs", "Modularity"] },
+  { "group": "Backend engineering", "items": ["Node.js", "NestJS", "Express.js", "REST APIs", "Authentication & authorization", "ACID transactions & locking"] },
+  { "group": "Frontend & cross-platform", "items": ["React", "Next.js", "TypeScript", "React Native", "Electron / Tauri / Capacitor", "Responsive interfaces"] },
+  { "group": "Databases & storage", "items": ["PostgreSQL", "Prisma", "MongoDB", "Redis", "pgvector", "S3 / Cloudflare R2"] },
+  { "group": "AI integration", "items": ["LLM API integration", "Structured outputs", "Guardrails", "Embeddings", "Semantic search", "RAG", "Chatbots", "LangChain", "LangGraph"] },
+  { "group": "Production & engineering practices", "items": ["Clean code (SOLID, DRY, KISS)", "Security & error handling", "Testing & debugging", "Request tracing", "AI-augmented engineering (agentic workflows & code validation)", "Cursor, Claude Code & Google Antigravity"] }
 ]

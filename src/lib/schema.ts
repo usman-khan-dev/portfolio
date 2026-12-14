@@ -10,6 +10,7 @@ export const profileSchema = z.object({
   location: z.string(),
   education: z.string(),
   founderNote: z.string(),
+  availability: z.string().min(1),
   email: z.string().email(),
   cvUrl: z.string().nullable(),
   social: z.object({ github: url, linkedin: url.nullable() }),
@@ -20,6 +21,7 @@ export const projectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
   category: z.string(),
+  status: z.string().min(1),
   summary: z.string(),
   contribution: z.string(),
   tech: z.array(z.string()),
@@ -48,8 +50,40 @@ export const openSourceSchema = z.object({
   url: url,
 });
 
+export const caseStudySchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().min(1),
+  category: z.string().min(1),
+  status: z.string().min(1),
+  period: z.string().min(1),
+  role: z.string().min(1),
+  summary: z.string().min(1),
+  problem: z.array(z.string()).min(1),
+  solution: z.string().min(1),
+  architecture: z.array(z.string()).min(1),
+  highlights: z.array(z.object({ title: z.string(), description: z.string() })).min(1),
+  tradeoffs: z.array(z.object({ decision: z.string().min(1), rationale: z.string().min(1) })).min(1),
+  screenshots: z.array(z.object({
+    src: z.string().optional(),
+    label: z.string().optional(),
+    alt: z.string(),
+    caption: z.string(),
+  })).min(1),
+  tech: z.array(z.string()).min(1),
+  links: z.object({ live: url.optional(), repo: url.optional() }),
+  seo: z.object({ title: z.string(), description: z.string() }),
+});
+
+export const approachItemSchema = z.object({
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  evidence: z.string().min(1),
+});
+
 export type Profile = z.infer<typeof profileSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Experience = z.infer<typeof experienceSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type OpenSource = z.infer<typeof openSourceSchema>;
+export type CaseStudy = z.infer<typeof caseStudySchema>;
+export type ApproachItem = z.infer<typeof approachItemSchema>;

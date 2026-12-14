@@ -2,12 +2,12 @@
   {
     "role": "Co-Founder / Full-Stack Engineer",
     "organization": "Ronaq Store & Dir Food",
-    "period": "Oct 2026 – Present",
+    "period": "Sep 2026 – Present",
     "placeholder": false,
     "points": [
-      "Own the backend, database design, business logic, and architecture across two products built with a co-founder.",
-      "Built Ronaq Store, a POS, inventory, and online storefront SaaS for mobile phone shops with IMEI tracking and AI-powered search.",
-      "Built Dir Food, a restaurant discovery and WhatsApp ordering platform for Lower Dir tailored for cash-on-delivery."
+      "Own system architecture, relational database design, domain invariants, and backend APIs across two multi-tenant products built with a co-founder.",
+      "Architected Ronaq Store, a multi-tenant POS, serialized IMEI inventory, and storefront SaaS using PostgreSQL RLS, append-only financial ledgers, row-level locking, AI-powered product descriptions and WhatsApp copy, AI-powered semantic product search, and a RAG-based storefront chatbot.",
+      "Designed Dir Food for Tier-2/3 market constraints—pairing 4-gate self-serve publishing checks and strict tenant guards with server-validated WhatsApp order-intents instead of forced card payments."
     ]
   },
   {
@@ -16,10 +16,10 @@
     "period": "Jun 2024 – Jun 2026",
     "placeholder": false,
     "points": [
-      "Progressed from frontend to full-stack engineering across dashboards, fintech, POS, ERP, and mobile/desktop applications.",
-      "Built backend, API, and database layers for DoneOTC (fintech OTC platform): Didit KYC/KYB flows, configurable fee engine, real-time quotes, Rail.io integration, HMAC-verified webhooks, RBAC, and PostgreSQL row-level security.",
-      "Built Earful, a React Native/Expo and NestJS voice-chat app with WebRTC calling, Socket.IO matching queues, and Stripe Identity/subscriptions, end-to-end.",
-      "Contributed full-stack features to XPOS ERP (multi-tenant inventory, invoicing, PDF generation) and Karaoke Venue POS (room booking, food and beverage ordering, ESC/POS thermal printing, Redis/Bull timers)."
+      "Progressed from frontend implementation to owning backend architectures, relational data models, and production reliability across fintech, POS, ERP, and mobile/desktop systems.",
+      "Built backend, API, and database layers for DoneOTC (fintech OTC platform): third-party KYC/KYB flows, a database-driven fee engine that preserves historical billing accuracy, real-time quotes, settlement rail integrations, raw-body HMAC webhook verification, RBAC, request tracing, and PostgreSQL row-level security.",
+      "Built mobile and backend features for Earful, a React Native/Expo and NestJS voice-chat app with WebRTC peer audio, Redis/Socket.IO matching queues, and Stripe Identity/subscriptions.",
+      "Developed backoffice screens and APIs for XPOS ERP (multi-tenant inventory, invoicing, PDF generation) and worked on the Electron POS app and its backend for Karaoke Venue POS (room booking, food and beverage ordering, native ESC/POS thermal printing, and restart-safe Redis/Bull timers)."
     ]
   },
   {
@@ -28,7 +28,7 @@
     "period": "Feb 2024 – May 2024",
     "placeholder": false,
     "points": [
-      "Built Fast Nexa, a workflow web application in React and TypeScript featuring advanced forms, real-time state, and reusable UI components.",
+      "Built Fast Nexa, a workflow web application in React and TypeScript featuring structured multi-step forms, real-time state, and reusable UI components.",
       "Contributed to SSL Timesheet, a worker time-management application."
     ]
   }

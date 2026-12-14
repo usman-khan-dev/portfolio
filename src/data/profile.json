@@ -1,16 +1,17 @@
 {
   "name": "Muhammad Usman Khan",
   "title": "Software Engineer",
-  "headline": "Software Engineer building reliable SaaS products, backend systems, and AI-powered applications.",
-  "intro": "I build practical software that solves real business problems, from backend architecture and APIs to full-stack applications and AI-powered features.",
+  "headline": "Software Engineer designing reliable systems, backend architectures, and AI-powered products.",
+  "intro": "I approach software from first principles—turning complex business requirements into maintainable architectures, sound data models, and production-ready systems. I care as much about technical trade-offs, data integrity, and code quality as I do about shipping.",
   "location": "Lahore, Pakistan",
   "education": "BS Computer Science, University of Malakand (2023)",
   "founderNote": "Co-founder of Ronaq Store and Dir Food",
+  "availability": "Open to remote roles, and to relocation with visa sponsorship (Europe, Gulf, North America).",
   "email": "usmanbscs18@gmail.com",
   "cvUrl": null,
   "social": { "github": "https://github.com/usman-khan-dev", "linkedin": "https://linkedin.com/in/usmanbscs17" },
   "seo": {
     "title": "Muhammad Usman Khan | Software Engineer",
-    "description": "Software engineer building SaaS products, backend systems and AI-powered applications with Next.js, NestJS and PostgreSQL."
+    "description": "Software engineer focused on system design, backend architecture, production reliability, and LLM-powered products built with Next.js, NestJS, and PostgreSQL."
   }
 }

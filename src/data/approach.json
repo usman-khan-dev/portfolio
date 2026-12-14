@@ -1,0 +1,27 @@
+[
+  {
+    "title": "System Design & Architecture",
+    "summary": "Design multi-tenant backends, relational data models, and API contracts around core domain invariants so systems scale cleanly and stay adaptable as requirements evolve.",
+    "evidence": "Applied in Ronaq Store (4-role PostgreSQL RLS, immutable stock and cash ledgers) and DoneOTC (modular fintech API and database-driven fee engine)."
+  },
+  {
+    "title": "Software Engineering Principles",
+    "summary": "Apply SOLID, DRY, KISS, and clear separation of concerns across modular services, typed validation boundaries, and reusable patterns so codebases remain readable and easy to change.",
+    "evidence": "Enforced across NestJS/TypeScript backends, build-time schema validation, and shared cross-platform frontends."
+  },
+  {
+    "title": "Engineering Judgment & Trade-offs",
+    "summary": "Evaluate alternatives and choose pragmatic, domain-fit designs that balance complexity, performance, cost, and maintainability rather than over-engineering.",
+    "evidence": "Derived credit balances on read instead of mutable balance columns, paired SQL pre-filtering with pgvector for exact-budget semantic search, and used server-validated WhatsApp order-intents instead of forced card checkout in Lower Dir."
+  },
+  {
+    "title": "Production Engineering",
+    "summary": "Design for real operational failure modes with ACID transactions, row-level locking, idempotency, security boundaries, automated testing, request tracing, and explicit error handling.",
+    "evidence": "Built two-phase row locking and idempotency keys in Ronaq Store, raw-body HMAC webhook verification and request tracing in DoneOTC, and restart-safe Redis/Bull timers in Karaoke Venue POS."
+  },
+  {
+    "title": "AI-Augmented Software Engineering",
+    "summary": "Combine engineering fundamentals and independent technical judgment with agentic coding workflows (Cursor, Claude Code, Google Antigravity)—breaking complex requirements into well-scoped tasks, supplying architectural direction and context, using multiple models/agents effectively, and rigorously reviewing, debugging, and validating generated code to preserve security, quality, and architectural consistency.",
+    "evidence": "Accelerated delivery across Ronaq Store and Dir Food while retaining full ownership of architecture and domain invariants—keeping financial/inventory math 100% deterministic and shipping guardrailed LLM copy, semantic search, and a RAG storefront chatbot."
+  }
+]

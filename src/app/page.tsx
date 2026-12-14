@@ -1,5 +1,5 @@
 import { Download, Code, Link2, Mail } from "lucide-react";
-import { profile, projects, experience, skills, openSource } from "@/lib/content";
+import { profile, projects, experience, skills, openSource, approach } from "@/lib/content";
 import Fade from "@/components/Fade";
 import Section from "@/components/Section";
 import ProjectCard from "@/components/ProjectCard";
@@ -28,6 +28,24 @@ export default function Home() {
       <Section id="projects" title="Selected projects">
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((p) => <ProjectCard key={p.slug} project={p} large={p.featured} />)}
+        </div>
+      </Section>
+
+      <Section id="approach" title="Engineering approach">
+        <div className="grid gap-6 md:grid-cols-2">
+          {approach.map((item, idx) => (
+            <article
+              key={item.title}
+              className={`rounded-lg border border-line bg-card p-6 ${idx === approach.length - 1 && approach.length % 2 === 1 ? "md:col-span-2" : ""}`}
+            >
+              <h3 className="text-lg font-semibold tracking-tight">{item.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{item.summary}</p>
+              <p className="mt-3 text-sm text-muted">
+                <span className="font-medium text-ink">In practice: </span>
+                {item.evidence}
+              </p>
+            </article>
+          ))}
         </div>
       </Section>
 
@@ -65,6 +83,7 @@ export default function Home() {
 
       <Section id="contact" title="Let’s talk">
         <p className="max-w-xl font-serif text-xl leading-relaxed text-muted">I’m open to software engineering roles and to building products for clients. The quickest way to reach me is email.</p>
+        <p className="mt-3 max-w-xl text-sm text-muted">{profile.availability}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={`mailto:${profile.email}`} className={`${btn} bg-ink text-bg hover:bg-accent`}><Mail size={16} aria-hidden />{profile.email}</a>
           <a href={profile.social.github} className={`${btn} border border-line hover:border-ink`}><Code size={16} aria-hidden />GitHub</a>

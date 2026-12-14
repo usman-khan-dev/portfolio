@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Dir Food WhatsApp order intent handoff and 4-gate restaurant admin checklist with demo data">
+  <rect width="1200" height="720" fill="#f6f7f5" />
+  <rect x="24" y="24" width="1152" height="672" rx="16" fill="#ffffff" stroke="#dde1dd" stroke-width="2" />
+
+  <!-- Top Header -->
+  <rect x="24" y="24" width="1152" height="64" rx="16" fill="#1d2124" />
+  <rect x="24" y="72" width="1152" height="16" fill="#1d2124" />
+  <circle cx="58" cy="56" r="10" fill="#5cc4a0" />
+  <text x="82" y="62" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Dir Food — WhatsApp Order Intent &amp; Restaurant Admin</text>
+  <text x="615" y="61" font-family="system-ui, sans-serif" font-size="14" fill="#9ba5a8">Sample UI · Demo Data</text>
+
+  <!-- Left: WhatsApp Order Intent Handoff -->
+  <rect x="48" y="114" width="536" height="554" rx="12" fill="#f9faf9" stroke="#dde1dd" />
+  <text x="74" y="150" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#1d2124">Server-Validated Order Intent</text>
+  <text x="74" y="174" font-family="system-ui, sans-serif" font-size="13" fill="#5a6366">Reference: TM-482910 (Fake) · Saved before WhatsApp launch</text>
+
+  <rect x="74" y="198" width="484" height="330" rx="12" fill="#ffffff" stroke="#0a6b52" stroke-opacity="0.35" />
+  <rect x="74" y="198" width="484" height="44" rx="12" fill="#e2efe9" />
+  <text x="94" y="225" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0a6b52">Pre-Filled WhatsApp Message Preview</text>
+
+  <text x="94" y="272" font-family="monospace" font-size="13" fill="#1d2124">Order Ref: TM-482910</text>
+  <text x="94" y="298" font-family="monospace" font-size="13" fill="#1d2124">Restaurant: Chinar Grill &amp; Karahi</text>
+  <text x="94" y="324" font-family="monospace" font-size="13" fill="#1d2124">Area: Timergara Bazaar (Rs 100 fee)</text>
+  <text x="94" y="356" font-family="monospace" font-size="13" fill="#1d2124">1x Chicken Shinwari Karahi (Half) — Rs 1,250</text>
+  <text x="94" y="382" font-family="monospace" font-size="13" fill="#1d2124">1x Family Zinger Combo Deal — Rs 1,490</text>
+  <text x="94" y="418" font-family="monospace" font-size="13" font-weight="700" fill="#0a6b52">Total (Cash on Delivery): Rs 2,840</text>
+  <text x="94" y="454" font-family="monospace" font-size="12" fill="#5a6366">Customer: Bilal Ahmad (Fake) · 0300-0000000</text>
+  <text x="94" y="478" font-family="monospace" font-size="12" fill="#5a6366">Address: Near Clock Tower, Main Road</text>
+
+  <rect x="74" y="550" width="484" height="92" rx="10" fill="#ffffff" stroke="#dde1dd" />
+  <text x="94" y="578" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d2124">Conversion &amp; Abuse Protection</text>
+  <text x="94" y="602" font-family="system-ui, sans-serif" font-size="12" fill="#5a6366">- Totals computed server-side in BigInt paisa (never trusted from client)</text>
+  <text x="94" y="622" font-family="system-ui, sans-serif" font-size="12" fill="#5a6366">- Tracks WhatsApp handoff events with endpoint rate limiting</text>
+
+  <!-- Right: Restaurant Admin 4-Gate Readiness -->
+  <rect x="616" y="114" width="536" height="554" rx="12" fill="#f9faf9" stroke="#dde1dd" />
+  <text x="642" y="150" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#1d2124">Restaurant Admin PWA (4-Gate Publish)</text>
+  <text x="642" y="174" font-family="system-ui, sans-serif" font-size="13" fill="#5a6366">Self-serve readiness checks before going live</text>
+
+  <!-- Gate 1 -->
+  <rect x="642" y="198" width="484" height="66" rx="8" fill="#ffffff" stroke="#dde1dd" />
+  <rect x="658" y="218" width="26" height="26" rx="13" fill="#e2efe9" />
+  <text x="671" y="236" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0a6b52">1</text>
+  <text x="698" y="226" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2124">Valid WhatsApp Order Number</text>
+  <text x="698" y="248" font-family="system-ui, sans-serif" font-size="12" fill="#0a6b52">Verified · Ready for COD order handoffs</text>
+
+  <!-- Gate 2 -->
+  <rect x="642" y="276" width="484" height="66" rx="8" fill="#ffffff" stroke="#dde1dd" />
+  <rect x="658" y="296" width="26" height="26" rx="13" fill="#e2efe9" />
+  <text x="671" y="314" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0a6b52">2</text>
+  <text x="698" y="304" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2124">Opening Hours (Asia/Karachi)</text>
+  <text x="698" y="326" font-family="system-ui, sans-serif" font-size="12" fill="#0a6b52">Configured · Mon–Sun 11:00 AM – 11:30 PM PKT</text>
+
+  <!-- Gate 3 -->
+  <rect x="642" y="354" width="484" height="66" rx="8" fill="#ffffff" stroke="#dde1dd" />
+  <rect x="658" y="374" width="26" height="26" rx="13" fill="#e2efe9" />
+  <text x="671" y="392" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0a6b52">3</text>
+  <text x="698" y="382" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2124">Active Menu Items &amp; Deals</text>
+  <text x="698" y="404" font-family="system-ui, sans-serif" font-size="12" fill="#0a6b52">18 active items · Media stored in Cloudflare R2</text>
+
+  <!-- Gate 4 -->
+  <rect x="642" y="432" width="484" height="66" rx="8" fill="#ffffff" stroke="#dde1dd" />
+  <rect x="658" y="452" width="26" height="26" rx="13" fill="#e2efe9" />
+  <text x="671" y="470" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0a6b52">4</text>
+  <text x="698" y="460" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2124">Active Delivery Areas &amp; Fees</text>
+  <text x="698" y="482" font-family="system-ui, sans-serif" font-size="12" fill="#0a6b52">6 Lower Dir zones configured with EN/UR/PS aliases</text>
+
+  <!-- Status & Guard Summary -->
+  <rect x="642" y="518" width="484" height="124" rx="10" fill="#e2efe9" stroke="#0a6b52" stroke-opacity="0.3" />
+  <text x="662" y="548" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0a6b52">All 4 Readiness Gates Passed · Storefront Active</text>
+  <text x="662" y="574" font-family="system-ui, sans-serif" font-size="12" fill="#1d2124">- Live DB tenant status check on every request</text>
+  <text x="662" y="596" font-family="system-ui, sans-serif" font-size="12" fill="#1d2124">- Dual-mode NestJS bootstrap (Vercel serverless + Node)</text>
+  <text x="662" y="618" font-family="system-ui, sans-serif" font-size="12" fill="#1d2124">- Serwist PWA for admin dashboard + Sharp image optimization</text>
+</svg>

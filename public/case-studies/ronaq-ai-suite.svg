@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Ronaq Store LLM features: AI copy generation, semantic product search, and RAG chatbot with demo data">
+  <rect width="1200" height="720" fill="#f6f7f5" />
+  <rect x="24" y="24" width="1152" height="672" rx="16" fill="#ffffff" stroke="#dde1dd" stroke-width="2" />
+
+  <!-- Header -->
+  <rect x="24" y="24" width="1152" height="64" rx="16" fill="#1d2124" />
+  <rect x="24" y="72" width="1152" height="16" fill="#1d2124" />
+  <circle cx="58" cy="56" r="10" fill="#5cc4a0" />
+  <text x="82" y="62" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Ronaq Store — LLM &amp; Storefront AI Features</text>
+  <text x="510" y="61" font-family="system-ui, sans-serif" font-size="14" fill="#9ba5a8">Sample UI · Demo Data</text>
+
+  <!-- Panel 1: AI Product Description & WhatsApp Copy -->
+  <rect x="48" y="112" width="352" height="560" rx="12" fill="#f9faf9" stroke="#dde1dd" />
+  <rect x="66" y="132" width="120" height="24" rx="12" fill="#e2efe9" />
+  <text x="126" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0a6b52">1. AI Copy Generator</text>
+  <text x="66" y="182" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1d2124">Product &amp; WhatsApp Post</text>
+  <text x="66" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#5a6366">Structured JSON · EN / UR / PS / Roman Urdu</text>
+
+  <rect x="66" y="226" width="316" height="106" rx="8" fill="#ffffff" stroke="#dde1dd" />
+  <text x="80" y="248" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#5a6366">SANITIZED INPUT (NO COST / NO IMEI)</text>
+  <text x="80" y="272" font-family="system-ui, sans-serif" font-size="13" fill="#1d2124">Model: iPhone 14 Pro · 256GB · JV Locked</text>
+  <text x="80" y="294" font-family="system-ui, sans-serif" font-size="13" fill="#1d2124">Condition: Used · 92% Battery · Box</text>
+  <text x="80" y="316" font-family="system-ui, sans-serif" font-size="13" fill="#0a6b52">Price: Rs 172,000</text>
+
+  <rect x="66" y="348" width="316" height="214" rx="8" fill="#ffffff" stroke="#0a6b52" stroke-opacity="0.4" />
+  <text x="80" y="372" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0a6b52">GENERATED WHATSAPP COPY (ROMAN URDU)</text>
+  <text x="80" y="400" font-family="system-ui, sans-serif" font-size="13" fill="#1d2124">iPhone 14 Pro 256GB (JV Locked)</text>
+  <text x="80" y="424" font-family="system-ui, sans-serif" font-size="13" fill="#5a6366">- Clean condition, 92% battery health</text>
+  <text x="80" y="446" font-family="system-ui, sans-serif" font-size="13" fill="#5a6366">- Original box shamil hai</text>
+  <text x="80" y="468" font-family="system-ui, sans-serif" font-size="13" fill="#5a6366">- Sirf Rs 172,000 | Khyber Mobile Hub</text>
+  <rect x="80" y="498" width="286" height="44" rx="6" fill="#e2efe9" />
+  <text x="92" y="518" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0a6b52">Guardrail Check Passed:</text>
+  <text x="92" y="534" font-family="system-ui, sans-serif" font-size="11" fill="#0a6b52">JV unit NOT labeled PTA Approved; zero PII</text>
+
+  <rect x="66" y="582" width="316" height="42" rx="8" fill="#0a6b52" />
+  <text x="224" y="608" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#ffffff">Apply Preview to Storefront</text>
+
+  <!-- Panel 2: Semantic Product Search (Embeddings + pgvector) -->
+  <rect x="424" y="112" width="352" height="560" rx="12" fill="#f9faf9" stroke="#dde1dd" />
+  <rect x="442" y="132" width="150" height="24" rx="12" fill="#e2efe9" />
+  <text x="517" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0a6b52">2. Semantic Search</text>
+  <text x="442" y="182" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1d2124">Search in Plain Words</text>
+  <text x="442" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#5a6366">SQL Hard Filters + Embeddings &amp; pgvector</text>
+
+  <rect x="442" y="226" width="316" height="44" rx="8" fill="#ffffff" stroke="#1d2124" stroke-width="1.5" />
+  <text x="458" y="253" font-family="system-ui, sans-serif" font-size="14" fill="#1d2124">"pubg gaming phone under 70k"</text>
+
+  <rect x="442" y="284" width="142" height="26" rx="6" fill="#e2efe9" />
+  <text x="513" y="301" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0a6b52">maxPrice &lt;= Rs 70,000</text>
+  <rect x="594" y="284" width="164" height="26" rx="6" fill="#ffffff" stroke="#dde1dd" />
+  <text x="676" y="301" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#5a6366">pgvector Cosine Match</text>
+
+  <rect x="442" y="328" width="316" height="96" rx="8" fill="#ffffff" stroke="#dde1dd" />
+  <text x="458" y="354" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2124">Pixel 7a (128GB) · Rs 64,000</text>
+  <text x="458" y="376" font-family="system-ui, sans-serif" font-size="12" fill="#5a6366">Tensor G2 · 90Hz OLED · Non-PTA</text>
+  <text x="458" y="402" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0a6b52">Vector similarity: 0.91 · In Stock</text>
+
+  <rect x="442" y="438" width="316" height="96" rx="8" fill="#ffffff" stroke="#dde1dd" />
+  <text x="458" y="464" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2124">Poco X5 Pro (256GB) · Rs 68,500</text>
+  <text x="458" y="486" font-family="system-ui, sans-serif" font-size="12" fill="#5a6366">Snapdragon 778G · 120Hz AMOLED · PTA</text>
+  <text x="458" y="512" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0a6b52">Vector similarity: 0.88 · In Stock</text>
+
+  <rect x="442" y="548" width="316" height="96" rx="8" fill="#ffffff" stroke="#dde1dd" />
+  <text x="458" y="574" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d2124">Redmi Note 13 (128GB) · Rs 52,000</text>
+  <text x="458" y="596" font-family="system-ui, sans-serif" font-size="12" fill="#5a6366">120Hz · 5000mAh · PTA Approved</text>
+  <text x="458" y="622" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0a6b52">Vector similarity: 0.83 · In Stock</text>
+
+  <!-- Panel 3: RAG-Based Storefront Chatbot -->
+  <rect x="800" y="112" width="352" height="560" rx="12" fill="#f9faf9" stroke="#dde1dd" />
+  <rect x="818" y="132" width="144" height="24" rx="12" fill="#e2efe9" />
+  <text x="890" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0a6b52">3. RAG Chatbot</text>
+  <text x="818" y="182" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1d2124">Storefront Q&amp;A Assistant</text>
+  <text x="818" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#5a6366">Grounded in public catalog &amp; shop policies</text>
+
+  <!-- Buyer Question -->
+  <rect x="874" y="232" width="260" height="58" rx="10" fill="#1d2124" />
+  <text x="890" y="256" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Does the iPhone 13 include a box</text>
+  <text x="890" y="276" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">and checking warranty?</text>
+
+  <!-- Bot Answer -->
+  <rect x="818" y="308" width="296" height="162" rx="10" fill="#ffffff" stroke="#dde1dd" />
+  <text x="834" y="334" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0a6b52">RAG RESPONSE (PUBLIC DATA ONLY)</text>
+  <text x="834" y="360" font-family="system-ui, sans-serif" font-size="13" fill="#1d2124">Yes, Khyber Mobile Hub lists this unit</text>
+  <text x="834" y="382" font-family="system-ui, sans-serif" font-size="13" fill="#1d2124">as In Stock (Rs 145,000, PTA Approved,</text>
+  <text x="834" y="404" font-family="system-ui, sans-serif" font-size="13" fill="#1d2124">89% battery health) with a 7-day shop</text>
+  <text x="834" y="426" font-family="system-ui, sans-serif" font-size="13" fill="#1d2124">checking warranty. Trade-ins accepted.</text>
+  <text x="834" y="454" font-family="system-ui, sans-serif" font-size="11" fill="#5a6366">Redacted: buying cost, exact count, IMEIs</text>
+
+  <!-- WhatsApp Handoff -->
+  <rect x="818" y="490" width="316" height="84" rx="10" fill="#e2efe9" stroke="#0a6b52" stroke-opacity="0.3" />
+  <text x="836" y="516" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0a6b52">Need to negotiate or book?</text>
+  <text x="836" y="540" font-family="system-ui, sans-serif" font-size="12" fill="#1d2124">Pre-filled WhatsApp handoff to shopkeeper</text>
+  <text x="836" y="560" font-family="system-ui, sans-serif" font-size="11" fill="#5a6366">Rate-limited · Multilingual support</text>
+</svg>
