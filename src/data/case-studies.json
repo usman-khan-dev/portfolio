@@ -476,14 +476,29 @@
     ],
     "screenshots": [
       {
-        "label": "Screenshot placeholder — Role Selection & Live Voice Call",
-        "alt": "Earful mobile screens showing talker/listener role selection, queue matching state, and anonymous WebRTC voice call",
-        "caption": "Placeholder: Mobile matching and live voice call preview (screenshots to be added)."
+        "src": "/case-studies/earful-role-queue.jpg",
+        "alt": "Earful mobile screens showing SpeakEar and TrustEar role selection and queue matching",
+        "caption": "Choose SpeakEar to talk or TrustEar to listen, then enter the matching queue."
       },
       {
-        "label": "Screenshot placeholder — Verified Onboarding & Safety Rating",
-        "alt": "Earful onboarding flow with Stripe Identity verification, subscription gate, and post-call rating and report screen",
-        "caption": "Placeholder: Onboarding and post-call safety preview (screenshots to be added)."
+        "src": "/case-studies/earful-live-call-rating.jpg",
+        "alt": "Earful mobile screens showing a live anonymous voice call and post-call partner rating",
+        "caption": "A timed anonymous voice call with mute, speaker, and safety controls, followed by partner rating."
+      },
+      {
+        "src": "/case-studies/earful-report-escalate.jpg",
+        "alt": "Earful in-call safety screens for reporting a user and raising a safety concern",
+        "caption": "Report a partner for hurtful, inappropriate, or spam behaviour, or escalate a self-harm safety concern."
+      },
+      {
+        "src": "/case-studies/earful-anonymity-crisis.jpg",
+        "alt": "Earful screens explaining anonymous calls with behind-the-scenes ID verification and crisis helpline support",
+        "caption": "Anonymous to each other, ID-verified behind the scenes, with crisis helpline support when it matters."
+      },
+      {
+        "src": "/case-studies/earful-verified-onboarding.jpg",
+        "alt": "Earful onboarding screens showing sign up, identity verification, and verified account success",
+        "caption": "Verified onboarding: account sign-up with email or Google, identity verification before queue access, and subscription setup after ID approval."
       }
     ],
     "tech": [
@@ -500,7 +515,7 @@
     "operatingSystem": "Android, iOS",
     "links": {},
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-16",
     "seo": {
       "title": "Earful Case Study | Muhammad Usman Khan",
       "description": "Case study for Earful: anonymous peer-support voice app with React Native, NestJS, Redis matching queues, Socket.IO signaling, WebRTC audio, and Stripe Identity."
