@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Download, Code, Link2, Mail, ArrowRight } from "lucide-react";
-import { profile, projects, experience, skills, openSource, approach } from "@/lib/content";
+import { profile, projects, experience, education, skills, openSource, approach } from "@/lib/content";
 import { serializeJsonLd, siteUrl } from "@/lib/seo";
 import Fade from "@/components/Fade";
 import Section from "@/components/Section";
@@ -48,14 +48,28 @@ export default function Home() {
               Contact me
             </a>
             {profile.cvUrl && (
-              <a href={profile.cvUrl} download className={`${btn} border border-line hover:border-ink`}>
+              <a href={profile.cvUrl} download="Muhammad-Usman-CV.pdf" className={`${btn} border border-line hover:border-ink`}>
                 <Download size={16} aria-hidden />
                 Download CV
               </a>
             )}
           </div>
+          <p className="mt-5 max-w-2xl text-sm text-muted">{profile.availability}</p>
         </Fade>
       </section>
+
+      <div className="mx-auto max-w-5xl px-5">
+        <ul
+          aria-label="Engineering proof points"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-line py-4 text-xs text-muted sm:text-sm"
+        >
+          <li>2+ years professional experience</li>
+          <li>7 engineering case studies</li>
+          <li>Ronaq Store live — 1 shop onboarded</li>
+          <li>300+ backend tests on Dir Food</li>
+          <li>CopilotKit PR #8779 under review</li>
+        </ul>
+      </div>
 
       <Section id="projects" title="Selected projects">
         <div className="grid gap-6 md:grid-cols-2">
@@ -108,6 +122,20 @@ export default function Home() {
                   <li key={pt}>{pt}</li>
                 ))}
               </ul>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="education" title="Education">
+        <ol className="space-y-8 border-l border-line pl-6">
+          {education.map((ed) => (
+            <li key={ed.qualification + ed.institution}>
+              <h3 className="text-lg font-semibold">
+                {ed.qualification}, {ed.institution}
+              </h3>
+              <p className="text-sm text-muted">{ed.period}</p>
+              <p className="mt-2 max-w-2xl text-muted">{ed.detail}</p>
             </li>
           ))}
         </ol>

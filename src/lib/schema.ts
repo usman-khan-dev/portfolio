@@ -30,6 +30,10 @@ export const projectSchema = z.object({
   featured: z.boolean(),
   placeholder: z.boolean(),
   caseStudy: z.boolean(),
+  image: z.object({
+    src: z.string(),
+    alt: z.string(),
+  }).optional(),
   links: z.object({ live: url.optional(), repo: url.optional() }),
 });
 
@@ -39,6 +43,13 @@ export const experienceSchema = z.object({
   period: z.string(),
   placeholder: z.boolean(),
   points: z.array(z.string()).min(1),
+});
+
+export const educationSchema = z.object({
+  qualification: z.string().min(1),
+  institution: z.string().min(1),
+  period: z.string().min(1),
+  detail: z.string().min(1),
 });
 
 export const skillGroupSchema = z.object({ group: z.string(), items: z.array(z.string()).min(1) });
@@ -88,6 +99,7 @@ export const approachItemSchema = z.object({
 export type Profile = z.infer<typeof profileSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Experience = z.infer<typeof experienceSchema>;
+export type Education = z.infer<typeof educationSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type OpenSource = z.infer<typeof openSourceSchema>;
 export type CaseStudy = z.infer<typeof caseStudySchema>;

@@ -10,6 +10,10 @@
     "summary": "Multi-tenant POS, serialized IMEI inventory, and online storefront SaaS for mobile phone and electronics retailers across Web, PWA, Desktop, and Android.",
     "contribution": "Co-founder. Designed the multi-tenant NestJS/PostgreSQL architecture with 4-role Row-Level Security, immutable stock/cash ledgers, derived Udhar credit balances to prevent drift, two-phase row locking and idempotency keys, on-device Tesseract.js OCR IMEI scanning, and LLM-powered features: AI product descriptions and WhatsApp copy, semantic product search (embeddings and pgvector), and a RAG-based storefront chatbot.",
     "tech": ["Next.js", "NestJS", "TypeScript", "PostgreSQL (RLS)", "Prisma", "LLM APIs", "pgvector", "Tauri", "Capacitor"],
+    "image": {
+      "src": "/case-studies/ronaq-pos-inventory.svg",
+      "alt": "Ronaq Store POS and serialized IMEI inventory dashboard preview"
+    },
     "links": { "live": "https://ronaqstores.com" }
   },
   {
@@ -23,6 +27,10 @@
     "summary": "Over-the-counter fiat and digital asset platform with a customer portal, compliance back office, and core API for KYC/KYB onboarding, live quotes, currency exchanges, and settlements.",
     "contribution": "Built backend, API, and frontend features across third-party KYC/KYB flows, a database-driven fee engine with immutable fee snapshots, counterparty management, settlement rail integrations, raw-body HMAC webhook verification, presigned AWS S3 document vault, request tracing, and PostgreSQL row-level security.",
     "tech": ["NestJS", "Next.js", "TypeScript", "PostgreSQL", "Prisma", "AWS S3"],
+    "image": {
+      "src": "/case-studies/doneotc-dashboard.png",
+      "alt": "DoneOTC customer portal dashboard with fiat accounts and recent transactions"
+    },
     "links": {}
   },
   {
@@ -36,6 +44,10 @@
     "summary": "Multi-tenant restaurant directory and cash-on-delivery WhatsApp ordering platform for Lower Dir with English, Urdu, and Pashto support and an offline-capable admin PWA.",
     "contribution": "Co-founder. Designed the dual-mode NestJS/PostgreSQL backend, live per-request DB tenant guards, restaurant and platform admin dashboards, 4-gate self-serve publishing readiness checks, localized area aliases, and server-validated WhatsApp order-intent handoffs tailored to cash-on-delivery.",
     "tech": ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Serwist PWA", "S3-compatible storage (Cloudflare R2)", "next-intl"],
+    "image": {
+      "src": "/case-studies/dir-food-discovery.svg",
+      "alt": "Dir Food restaurant discovery and WhatsApp ordering preview"
+    },
     "links": { "live": "https://dir-food-web.vercel.app" }
   },
   {
@@ -49,6 +61,10 @@
     "summary": "All-in-one multi-tenant POS, tablet/kiosk ordering system, and back-office ERP managing multi-company stores, deep product variants and modifiers, supply chain, and invoicing.",
     "contribution": "Developed backoffice screens and APIs across the NestJS/MongoDB backend and Next.js backoffice, covering role-based dashboards, modular product/modifier catalog APIs, purchase and transfer orders, stock counts and valuations, real-time Socket.IO sync, and Puppeteer PDF invoicing.",
     "tech": ["NestJS", "Next.js", "TypeScript", "MongoDB", "Socket.IO", "Redux Toolkit", "Puppeteer"],
+    "image": {
+      "src": "/case-studies/xpos-sales-dashboard.png",
+      "alt": "XPOS ERP sales dashboard with revenue analytics"
+    },
     "links": {}
   },
   {
@@ -62,6 +78,10 @@
     "summary": "Entertainment venue ecosystem connecting in-room Electron karaoke kiosks, front-desk desktop POS terminals, and a central backend with real-time room sync and hardware printing.",
     "contribution": "Worked on the Electron POS app and its backend, implementing IPC-isolated USB/Serial/LAN ESC/POS thermal printing, room booking, food and beverage ordering, and Redis/Bull session timers persisted outside process memory to survive server restarts.",
     "tech": ["Electron", "React", "NestJS", "TypeScript", "MongoDB", "Redis & Bull", "Socket.IO", "ESC/POS"],
+    "image": {
+      "src": "/case-studies/karaoke-pos-room-session.png",
+      "alt": "Karaoke Venue POS room console with live session timer"
+    },
     "links": {}
   },
   {
@@ -75,6 +95,10 @@
     "summary": "Private 1-on-1 voice call mobile app pairing talkers and listeners anonymously while enforcing verified onboarding, real-time queue matching, and post-call safety reporting.",
     "contribution": "Built mobile and backend features across the React Native/Expo app and NestJS backend, decoupling fast Redis speaker/listener queues from persistent MongoDB call records, alongside Socket.IO signaling, WebRTC voice calling, Firebase push notifications, and Stripe Identity verification.",
     "tech": ["React Native", "Expo", "NestJS", "TypeScript", "WebRTC", "Socket.IO", "Redis", "MongoDB", "Stripe Identity"],
+    "image": {
+      "src": "/case-studies/earful-role-queue.jpg",
+      "alt": "Earful mobile app role selection and listener queue screens"
+    },
     "links": {}
   },
   {
@@ -88,6 +112,10 @@
     "summary": "Cross-chain DeFi ecosystem featuring the Quantum Portal blockchain explorer, multi-chain wallet SDK, token staking, and MultiSwap.",
     "contribution": "Frontend Web3 integration across DeFi apps and the blockchain explorer, migrating legacy web3.js flows to typed wagmi and viem hooks with TanStack Query.",
     "tech": ["React", "TypeScript", "wagmi & viem", "web3.js", "TanStack Query"],
+    "image": {
+      "src": "/case-studies/ferrum-explorer-overview.png",
+      "alt": "Quantum Portal blockchain explorer overview"
+    },
     "links": {}
   }
 ]

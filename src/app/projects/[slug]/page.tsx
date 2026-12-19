@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Code, ExternalLink, Image as ImageIcon } from "lucide-react";
+import { ArrowLeft, Code, ExternalLink } from "lucide-react";
 import { caseStudies, profile } from "@/lib/content";
 import { formatIsoDate, getRelatedCaseStudies, serializeJsonLd, siteUrl } from "@/lib/seo";
 import Tag from "@/components/Tag";
+import ScreenshotFigure from "@/components/ScreenshotFigure";
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
@@ -212,27 +212,11 @@ export default async function CaseStudyPage({
         </h2>
         <div className="mt-6 grid gap-8">
           {study.screenshots.map((shot, idx) => (
-            <figure key={shot.src ?? shot.label ?? shot.caption} className="rounded-lg border border-line bg-card p-4">
-              {shot.src ? (
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={1200}
-                  height={720}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  fetchPriority={idx === 0 ? "high" : undefined}
-                  unoptimized
-                  className="h-auto w-full rounded-md border border-line"
-                />
-              ) : (
-                <div className="flex aspect-[16/10] w-full flex-col items-center justify-center rounded-md border border-dashed border-line bg-bg px-6 text-center">
-                  <ImageIcon size={28} className="text-muted" aria-hidden />
-                  <p className="mt-3 font-medium text-ink">{shot.label ?? "Screenshot placeholder"}</p>
-                  <p className="mt-1 max-w-md text-sm text-muted">{shot.alt}</p>
-                </div>
-              )}
-              <figcaption className="mt-3 text-sm text-muted">{shot.caption}</figcaption>
-            </figure>
+            <ScreenshotFigure
+              key={shot.src ?? shot.label ?? shot.caption}
+              shot={shot}
+              eager={idx === 0}
+            />
           ))}
         </div>
       </section>
