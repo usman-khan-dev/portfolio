@@ -233,14 +233,34 @@
     ],
     "screenshots": [
       {
-        "label": "Screenshot placeholder — Customer Portal",
-        "alt": "Customer portal showing KYC/KYB onboarding progress, live expiring exchange quote, and counterparty transfer flow",
-        "caption": "Placeholder: Customer portal preview (screenshots to be added)."
+        "src": "/case-studies/doneotc-dashboard.png",
+        "alt": "DoneOTC customer portal dashboard displaying USD and EUR fiat accounts alongside recent OTC deposits, exchanges, and withdrawals",
+        "caption": "Customer Portal: multi-currency fiat treasury accounts with live available balances and recent OTC settlement activity."
       },
       {
-        "label": "Screenshot placeholder — Compliance Back Office",
-        "alt": "Compliance back office showing application reviews, inline PDF document inspection, fee schedules, and audit logs",
-        "caption": "Placeholder: Compliance back office preview (screenshots to be added)."
+        "src": "/case-studies/doneotc-exchange.png",
+        "alt": "DoneOTC fiat-to-crypto exchange workspace converting USD into BTC with selectable Fiat and Crypto conversion modes",
+        "caption": "Customer Portal: OTC conversion workspace supporting Fiat-to-Fiat, Fiat-to-Crypto, and Crypto-to-Crypto trades."
+      },
+      {
+        "src": "/case-studies/doneotc-transactions.png",
+        "alt": "DoneOTC multi-asset transaction history table across ETH, EUR, USD, BTC, and USDC with filters, reference IDs, and CSV export",
+        "caption": "Customer Portal: searchable multi-asset transaction ledger with status filters, reference IDs, and CSV export."
+      },
+      {
+        "src": "/case-studies/doneotc-kyb-profile.png",
+        "alt": "DoneOTC compliance back office corporate customer profile displaying KYB registration, business details, and entity identifiers",
+        "caption": "Compliance Back Office: corporate KYB profile tracking entity registration, incorporation details, and business nature."
+      },
+      {
+        "src": "/case-studies/doneotc-fee-rules.png",
+        "alt": "DoneOTC compliance back office dynamic fee rules table configuring flat and percentage fees across deposits, exchanges, withdrawals, and transfers",
+        "caption": "Compliance Back Office: database-driven fee engine with configurable flat and percentage rules across Fee Types, Schedules, Rules, and immutable Charged Fees."
+      },
+      {
+        "src": "/case-studies/doneotc-audit-log.png",
+        "alt": "DoneOTC compliance back office audit log detail view showing before and after JSON diffs for a corporate KYB ownership verification event",
+        "caption": "Compliance Back Office: immutable audit log capturing before/after JSON diffs and full payload context for every compliance state transition."
       }
     ],
     "tech": [
@@ -256,7 +276,7 @@
     "operatingSystem": "Web",
     "links": {},
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-19",
     "seo": {
       "title": "DoneOTC Case Study | Muhammad Usman Khan",
       "description": "Case study for DoneOTC: fintech OTC trading and treasury platform with KYC/KYB flows, dynamic fee engine, HMAC webhooks, request tracing, and PostgreSQL RLS."
@@ -315,14 +335,34 @@
     ],
     "screenshots": [
       {
-        "label": "Screenshot placeholder — Back-Office ERP Dashboard",
-        "alt": "XPOS back-office dashboard showing multi-store inventory, purchase orders, and role-based navigation",
-        "caption": "Placeholder: Back-office ERP inventory and dashboard preview (screenshots to be added)."
+        "src": "/case-studies/xpos-sales-dashboard.png",
+        "alt": "XPOS ERP executive sales detail dashboard showing gross vs net sales charts, peak visit hour, operating summary, and payment method splits",
+        "caption": "Back-Office ERP: multi-branch executive sales dashboard with Gross vs. Net revenue trends, peak hours, operating P&L, and payment splits."
       },
       {
-        "label": "Screenshot placeholder — Catalog & PDF Invoicing",
-        "alt": "Modular product variant and modifier management alongside generated PDF invoice output",
-        "caption": "Placeholder: Product catalog and PDF invoicing preview (screenshots to be added)."
+        "src": "/case-studies/xpos-pos-invoice-variants.png",
+        "alt": "XPOS ERP invoice builder showing products with variants, customizable modifier options pricing, barcode lookup, stock counts, and tax calculation",
+        "caption": "Back-Office ERP: POS invoice builder demonstrating the three-layer catalog (Product, Variant, and reusable Options/Modifiers) with live stock and tax totals."
+      },
+      {
+        "src": "/case-studies/xpos-purchase-orders.png",
+        "alt": "XPOS ERP multi-branch purchase orders table tracking pending, partially completed, and completed supplier stock receipts",
+        "caption": "Supply Chain: multi-branch Purchase Orders tracking supplier deliveries across pending, partial, and completed receiving states."
+      },
+      {
+        "src": "/case-studies/xpos-inventory-history.png",
+        "alt": "XPOS ERP unified inventory history audit ledger recording purchase order receipts, stock adjustments, and inventory counts with staff attribution",
+        "caption": "Inventory Control: unified stock movement ledger tracing Purchase Orders, Stock Adjustments, and Inventory Counts with staff attribution and running stock balances."
+      },
+      {
+        "src": "/case-studies/xpos-rbac-modules.png",
+        "alt": "XPOS ERP role-based module access hub listing 27 permission-gated ERP modules across inventory, HRM, accounting, and store management",
+        "caption": "Multi-Actor RBAC: permission-gated ERP workspace surfacing only the modules authorized for each operational role."
+      },
+      {
+        "src": "/case-studies/xpos-table-selection.png",
+        "alt": "XPOS ordering kiosk dining zones and live table availability selector showing Main Dining Hall, Garden Patio, and VIP Lounge occupancy",
+        "caption": "Ordering / Kiosk App: live dining zone and table occupancy selector connected to the shared multi-branch ERP backend."
       }
     ],
     "tech": [
@@ -337,7 +377,7 @@
     "operatingSystem": "Web, Android",
     "links": {},
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-19",
     "seo": {
       "title": "XPOS / ERP Platform Case Study | Muhammad Usman Khan",
       "description": "Case study for XPOS / ERP Platform: multi-tenant retail and restaurant ERP with modular catalogs, supply chain inventory, Socket.IO sync, and Puppeteer PDF invoicing."
@@ -396,14 +436,34 @@
     ],
     "screenshots": [
       {
-        "label": "Screenshot placeholder — Electron POS Terminal",
-        "alt": "Front-desk Electron POS terminal showing active karaoke rooms, session countdowns, and food and beverage billing",
-        "caption": "Placeholder: Front-desk Electron POS terminal preview (screenshots to be added)."
+        "src": "/case-studies/karaoke-pos-room-session.png",
+        "alt": "Karaoke Venue Electron POS room console showing active VIP room countdown timer, kiosk sync status, guest count, itemized F&B tab, and checkout controls",
+        "caption": "Front-Desk Electron POS: active room console with live countdown timer, kiosk sync status, itemized F&B tab, and split/full checkout (bilingual EN/KR venue UI)."
       },
       {
-        "label": "Screenshot placeholder — ESC/POS Printing & Room Sync",
-        "alt": "POS order screen and thermal printer configuration for USB, Serial, and LAN receipt and kitchen tickets",
-        "caption": "Placeholder: Thermal printing and live room sync preview (screenshots to be added)."
+        "src": "/case-studies/karaoke-pos-order-print.png",
+        "alt": "Karaoke Venue Electron POS order history split view showing room food and beverage orders alongside an itemized breakdown and Print Order thermal dispatch button",
+        "caption": "ESC/POS Thermal Printing: front-desk order history split view with itemized room orders and one-click Print Order dispatch to local thermal printers."
+      },
+      {
+        "src": "/case-studies/karaoke-pos-room-timer.png",
+        "alt": "Karaoke Venue Electron POS room timer extension modal with preset increments from 5 minutes to 2 hours and custom duration input",
+        "caption": "Restart-Safe Timers: live room session timer extension modal backed by persistent Redis and Bull delayed job queues."
+      },
+      {
+        "src": "/case-studies/karaoke-pos-live-chat.png",
+        "alt": "Karaoke Venue Electron POS real-time multi-room chat screen connecting front-desk staff with active karaoke suites and chat restriction controls",
+        "caption": "Real-Time Socket.IO Sync: live multi-room chat linking front-desk operators with active suites alongside per-room chat moderation."
+      },
+      {
+        "src": "/case-studies/karaoke-kiosk-fnb-catalog.jpg",
+        "alt": "Dark-mode in-room karaoke touchscreen kiosk displaying song selection alongside a 12-item photographic food and beverage catalog",
+        "caption": "In-Room Touchscreen Kiosk: dark-mode guest interface built for dimly lit karaoke suites with photographic F&B ordering synced to the front-desk POS."
+      },
+      {
+        "src": "/case-studies/karaoke-admin-sales-analytics.png",
+        "alt": "Karaoke Venue cloud admin backoffice sales summary showing gross sales, customer count, occupied rooms, and daily revenue bar chart",
+        "caption": "Cloud Admin Backoffice: venue-wide sales analytics tracking daily revenue, customer volume, and room occupancy across shifts."
       }
     ],
     "tech": [
@@ -419,7 +479,7 @@
     "operatingSystem": "Windows, Web",
     "links": {},
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-19",
     "seo": {
       "title": "Karaoke Venue POS Case Study | Muhammad Usman Khan",
       "description": "Case study for Karaoke Venue POS: Electron desktop POS and NestJS backend with IPC-isolated ESC/POS thermal printing, Socket.IO sync, and Redis/Bull timers."
@@ -564,14 +624,34 @@
     ],
     "screenshots": [
       {
-        "label": "Screenshot placeholder — Quantum Portal Explorer",
-        "alt": "Cross-chain blockchain explorer showing blocks, transaction lifecycles, and validator leaderboard",
-        "caption": "Placeholder: Blockchain explorer frontend preview (screenshots to be added)."
+        "src": "/case-studies/ferrum-explorer-overview.png",
+        "alt": "Quantum Portal Blockchain Explorer home screen displaying FRM price, market cap, 24-hour volume sparkline, latest blocks, and latest cross-chain transactions",
+        "caption": "Quantum Portal Explorer: real-time network overview with FRM market metrics, 24-hour volume trend, latest blocks, and cross-chain transaction feeds."
       },
       {
-        "label": "Screenshot placeholder — DeFi Staking & MultiSwap",
-        "alt": "Typed wagmi/viem DeFi staking and cross-chain swap interface with precision-safe token inputs",
-        "caption": "Placeholder: DeFi staking and swap frontend preview (screenshots to be added)."
+        "src": "/case-studies/ferrum-explorer-validator.png",
+        "alt": "Quantum Portal Explorer validator address page showing formatted FRM balance, validator role metadata, indexed transaction history, and CSV export",
+        "caption": "Quantum Portal Explorer: validator address detail view showing formatted FRM balance, role metadata, paginated transaction history, and CSV export."
+      },
+      {
+        "src": "/case-studies/ferrum-explorer-abi-logs.png",
+        "alt": "Quantum Portal Explorer decoded Solidity ABI contract event logs showing Finalized and MinedBlockCreated events with remote chain IDs",
+        "caption": "Smart Contract ABI Decoding: indexed cross-chain event logs (Finalized and MinedBlockCreated) decoded across Avalanche (43114) and Arbitrum (42161)."
+      },
+      {
+        "src": "/case-studies/ferrum-staking-pool.png",
+        "alt": "Ferrum Network DeFi staking pool interface showing maturity rewards, early rewards, pool cap with precision-safe decimal formatting, and VIDMA audit badge",
+        "caption": "DeFi Staking: precision-safe token staking pool displaying exact multi-decimal caps, accrued rewards, and maturity schedules."
+      },
+      {
+        "src": "/case-studies/ferrum-multiswap-dex.png",
+        "alt": "Ferrum Network MultiSwap cross-chain DEX interface configured to swap AXL from Arbitrum to Base with optional custom recipient address",
+        "caption": "MultiSwap Cross-Chain DEX: token swap interface routing assets across EVM networks (Arbitrum to Base) with custom recipient support."
+      },
+      {
+        "src": "/case-studies/ferrum-multiswap-token-selector.png",
+        "alt": "Ferrum Network MultiSwap token selector modal displaying six supported EVM chains including Ferrum, Fantom, Avalanche, Arbitrum, BSC, and Base",
+        "caption": "Multi-Chain Asset Routing: unified MultiSwap token and network selector spanning six EVM chains."
       }
     ],
     "tech": [
@@ -585,7 +665,7 @@
     "operatingSystem": "Web",
     "links": {},
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-19",
     "seo": {
       "title": "Ferrum Network Case Study | Muhammad Usman Khan",
       "description": "Case study for Ferrum Network: frontend Web3 integration across cross-chain DeFi apps and blockchain explorer using React, TypeScript, wagmi, viem, and web3.js."
