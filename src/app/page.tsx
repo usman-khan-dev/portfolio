@@ -63,11 +63,11 @@ export default function Home() {
           aria-label="Engineering proof points"
           className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-line py-4 text-xs text-muted sm:text-sm"
         >
-          <li>2+ years professional experience</li>
-          <li>7 engineering case studies</li>
-          <li>Ronaq Store live — 1 shop onboarded</li>
-          <li>300+ backend tests on Dir Food</li>
-          <li>CopilotKit PR #8779 under review</li>
+          <li>2+ years production engineering</li>
+          <li>7 shipped case studies</li>
+          <li>Ronaq Store live in production</li>
+          <li>2,500+ automated unit, E2E &amp; RLS tests</li>
+          <li>Open-source contributor (CopilotKit)</li>
         </ul>
       </div>
 

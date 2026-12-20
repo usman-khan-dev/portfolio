@@ -3,7 +3,7 @@
     "slug": "ronaq-store",
     "name": "Ronaq Store",
     "category": "Multi-tenant B2B Retail ERP, POS & Marketplace",
-    "status": "Live, 1 shop onboarded",
+    "status": "Live in production (active user onboarding)",
     "period": "Sep 2026 – Present",
     "role": "Co-Founder / Full-Stack & Backend Architect",
     "summary": "Multi-tenant POS, serialized IMEI inventory, and online storefront SaaS for mobile phone and electronics retailers across Web, PWA, Desktop, and Android.",
@@ -16,7 +16,7 @@
     "architecture": [
       "Merchant Admin & POS: Next.js 16, React, TypeScript, NextAuth, TanStack Query/Table/Form, Zustand, and Tailwind CSS v4 delivered across Web, PWA (Serwist), Desktop (Tauri/Rust), and Android (Capacitor).",
       "Public Storefront & Marketplace: Next.js 16 multi-shop SEO storefront in English, Urdu, Pashto, and Roman Urdu with canonical device model guides, dynamic sitemaps, and Open Graph images.",
-      "Backend & Database: NestJS 12, Prisma 7, and PostgreSQL with 4-role Row-Level Security, pgvector HNSW indexing, AWS S3 + Sharp image optimization, and request tracing via nestjs-cls."
+      "Backend & Database: NestJS 12, Prisma 7 (39 Prisma models, 69 migrations), and PostgreSQL with 4-role Row-Level Security, pgvector HNSW indexing, AWS S3 + Sharp image optimization, and request tracing via nestjs-cls."
     ],
     "highlights": [
       {
@@ -34,6 +34,10 @@
       {
         "title": "Camera Barcode & Self-Hosted OCR IMEI Capture",
         "description": "Combines html5-qrcode barcode scanning and self-hosted Tesseract.js WebAssembly OCR so shopkeepers can capture 15-digit IMEI stickers directly from phone boxes at the counter."
+      },
+      {
+        "title": "Automated Testing & 39-Check Security Gate",
+        "description": "Backed by 2,000+ automated tests (1,560+ backend unit, 90 backend E2E covering PostgreSQL RLS isolation, tenancy, consignments, and money-path concurrency, plus 430+ frontend and Playwright tests), enforced by a 39-check backend security and QA gate."
       }
     ],
     "tradeoffs": [
@@ -85,7 +89,7 @@
       "live": "https://ronaqstores.com"
     },
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-20",
     "seo": {
       "title": "Ronaq Store Case Study | Muhammad Usman Khan",
       "description": "Case study for Ronaq Store: multi-tenant B2B retail ERP, serialized IMEI POS, PostgreSQL RLS, and LLM-powered copy, semantic search, and RAG chatbot."
@@ -95,7 +99,7 @@
     "slug": "dir-food",
     "name": "Dir Food",
     "category": "Hyperlocal Restaurant Discovery & WhatsApp Ordering",
-    "status": "Live",
+    "status": "Staging / Vercel preview",
     "period": "Oct 2026 – Present",
     "role": "Co-Founder / Full-Stack Engineer",
     "summary": "Multi-tenant restaurant directory and cash-on-delivery WhatsApp ordering platform for Lower Dir with English, Urdu, and Pashto support and an offline-capable admin PWA.",
@@ -125,7 +129,7 @@
       },
       {
         "title": "Live Tenant Guard, Testing & Dual-Mode Bootstrap",
-        "description": "Derives tenant ownership strictly from verified JWT identity, checks restaurant status in PostgreSQL on every request (supporting read-only suspension), runs identically on Vercel serverless and standalone Node, and is backed by 73 backend Vitest test files, frontend unit tests, and automated oxlint/knip/jscpd checks."
+        "description": "Derives tenant ownership strictly from verified JWT identity, checks restaurant status in PostgreSQL on every request (supporting read-only suspension), runs identically on Vercel serverless and standalone Node, and is backed by 415 backend tests (309 unit + 106 E2E), 22 frontend unit tests, and automated oxlint/knip/jscpd checks."
       }
     ],
     "tradeoffs": [
@@ -174,7 +178,7 @@
       "live": "https://dir-food-web.vercel.app"
     },
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-20",
     "seo": {
       "title": "Dir Food Case Study | Muhammad Usman Khan",
       "description": "Case study for Dir Food: hyperlocal multilingual restaurant discovery, 4-gate self-serve publishing, and server-validated WhatsApp ordering for Lower Dir."
@@ -197,7 +201,7 @@
     "architecture": [
       "Customer Portal: Next.js, React, TypeScript, NextAuth, Redux Toolkit, React Hook Form + Zod, and Tailwind CSS for multi-step KYC/KYB onboarding, live quote countdowns, exchanges, and counterparty management.",
       "Compliance Back Office: Separate Next.js application with server-paginated tables, inline PDF review for uploaded compliance documents, fee schedule administration, CSV exports, and audit logs.",
-      "Core Backend API: NestJS + PostgreSQL + Prisma with ACID transactions, RBAC, PostgreSQL row-level security, request tracing via nestjs-cls, raw-body HMAC webhook verification, and private AWS S3 presigned URLs."
+      "Core Backend API: NestJS + PostgreSQL + Prisma (62 Prisma models, 78 migrations) with ACID transactions, RBAC, PostgreSQL row-level security, request tracing via nestjs-cls, raw-body HMAC webhook verification, and private AWS S3 presigned URLs."
     ],
     "highlights": [
       {
@@ -276,7 +280,7 @@
     "operatingSystem": "Web",
     "links": {},
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-20",
     "seo": {
       "title": "DoneOTC Case Study | Muhammad Usman Khan",
       "description": "Case study for DoneOTC: fintech OTC trading and treasury platform with KYC/KYB flows, dynamic fee engine, HMAC webhooks, request tracing, and PostgreSQL RLS."
@@ -297,7 +301,7 @@
     ],
     "solution": "Developed backoffice screens and APIs across the NestJS/MongoDB backend and Next.js backoffice portal, covering role-based dashboards, modular product and modifier catalogs, purchase and transfer orders, stock counts and valuations, real-time Socket.IO synchronization, and Puppeteer PDF invoicing.",
     "architecture": [
-      "Back-Office ERP Portal: Next.js, React, TypeScript, NextAuth, Redux Toolkit, TanStack Table, XLSX export, and Next.js API routes powered by Puppeteer and lightweight Chromium for PDF invoice rendering.",
+      "Back-Office ERP Portal: Next.js, React, TypeScript, NextAuth, Redux Toolkit, TanStack Table, XLSX export, Next.js API routes powered by Puppeteer and lightweight Chromium for PDF invoice rendering, and 93 Cypress E2E tests covering auth, products, customers, and suppliers.",
       "Central ERP Backend: Modular NestJS + MongoDB/Mongoose API with multi-actor auth guards, strict payload validation, Socket.IO real-time updates, scheduled cron tasks, and S3-compatible media storage.",
       "Ordering / Kiosk App: Lightweight Next.js + Zustand frontend integrated with the shared ERP backend for store, zone/table, and modifier-based ordering."
     ],
@@ -315,8 +319,8 @@
         "description": "Separated Super Admin, Staff, Customer, and Supplier authentication flows with dedicated NestJS guards and strict ValidationPipe whitelisting to prevent unexpected payload fields."
       },
       {
-        "title": "Real-Time Order Sync & PDF Invoicing",
-        "description": "Connected Socket.IO events for live order updates and used headless Puppeteer with styled HTML templates to generate downloadable desktop and mobile PDF invoices."
+        "title": "Real-Time Order Sync, PDF Invoicing & Backoffice E2E",
+        "description": "Connected Socket.IO events for live order updates, used headless Puppeteer with styled HTML templates to generate downloadable desktop and mobile PDF invoices, and covered backoffice auth, products, customers, and suppliers with 93 Cypress E2E tests."
       }
     ],
     "tradeoffs": [
@@ -377,7 +381,7 @@
     "operatingSystem": "Web, Android",
     "links": {},
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-20",
     "seo": {
       "title": "XPOS / ERP Platform Case Study | Muhammad Usman Khan",
       "description": "Case study for XPOS / ERP Platform: multi-tenant retail and restaurant ERP with modular catalogs, supply chain inventory, Socket.IO sync, and Puppeteer PDF invoicing."
@@ -491,7 +495,7 @@
     "category": "Anonymous Peer-Support Voice App",
     "status": "Not launched",
     "period": "2025",
-    "role": "Software Engineer (XISLABS)",
+    "role": "Led React Native mobile app & contributed to NestJS backend (XISLABS team)",
     "summary": "Private 1-on-1 voice call mobile app pairing talkers and listeners anonymously while enforcing verified onboarding, real-time queue matching, and post-call safety reporting.",
     "problem": [
       "Users seeking a private, judgment-free human conversation need full anonymity during calls (no names or photos exposed) without sacrificing personal safety and accountability.",
@@ -575,7 +579,7 @@
     "operatingSystem": "Android, iOS",
     "links": {},
     "publishedAt": "2026-12-14",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-20",
     "seo": {
       "title": "Earful Case Study | Muhammad Usman Khan",
       "description": "Case study for Earful: anonymous peer-support voice app with React Native, NestJS, Redis matching queues, Socket.IO signaling, WebRTC audio, and Stripe Identity."
